@@ -38,6 +38,8 @@ namespace Yiwei
                     S.RegretKey, v => { S.RegretKey = v; }, 160), Ui.SymbolRegular.KeyboardShift24));
             p.Children.Add(K.Card("中英之间自动加空格", "打「用 Windows 写代码」这类中英混排时，自动在中文和英文、数字之间留一个空格",
                 K.Toggle(S.PanguSpacing, v => { S.PanguSpacing = v; }), Ui.SymbolRegular.TextGrammarWand24));
+            p.Children.Add(K.Card("顺序号补全", "写完「1.买菜」按回车，下一行自动补上「2.」；方向键、退格会让它忘掉当前行。默认关闭",
+                K.Toggle(S.ListNumber, v => { S.ListNumber = v; }), Ui.SymbolRegular.TextNumberListLtr24));
             p.Children.Add(K.Section("隐私", "在这些地方，一维不学词、不记录"));
             p.Children.Add(K.Card("密码框自动切英文", "光标进入密码框时自动切到英文，离开后切回中文（浏览器网页里的密码框也算）",
                 K.Toggle(S.PasswordAscii, v => { S.PasswordAscii = v; Save(); }), Ui.SymbolRegular.Password24));

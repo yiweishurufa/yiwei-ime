@@ -68,6 +68,7 @@ namespace Yiwei
         public static string RegretKey => Path.Combine(YiweiDir, "regret.key");
         public static string RegretOff => Path.Combine(YiweiDir, "regret.disabled");
         public static string AppModeOff => Path.Combine(YiweiDir, "appmode.disabled");
+        public static string ListNumFlag => Path.Combine(YiweiDir, "listnum.enabled");
         public static string PanguFlag => Path.Combine(YiweiDir, "pangu.enabled");
         public static string WeaselCustom => Path.Combine(UserDir, "weasel.custom.yaml");
         public static string DefaultCustom => Path.Combine(UserDir, "default.custom.yaml");
@@ -437,6 +438,13 @@ namespace Yiwei
         {
             get => File.Exists(Paths.PanguFlag);
             set { if (value) File.WriteAllText(Paths.PanguFlag, "1"); else if (File.Exists(Paths.PanguFlag)) File.Delete(Paths.PanguFlag); }
+        }
+
+        /// <summary>顺序号补全（yiwei_listnum.lua 读这个标记文件，默认关闭）。</summary>
+        public bool ListNumber
+        {
+            get => File.Exists(Paths.ListNumFlag);
+            set { if (value) File.WriteAllText(Paths.ListNumFlag, "1"); else if (File.Exists(Paths.ListNumFlag)) File.Delete(Paths.ListNumFlag); }
         }
 
         public bool StatsEnabled

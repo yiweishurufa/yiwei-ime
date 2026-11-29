@@ -986,3 +986,24 @@ def pin_hide_undo(r):
     back = r.context()["page"]
     assert first in back, (first, back[:5])
     r.clear()
+
+
+@case
+def listnum_continue(r):
+    """顺序号补全：默认关；开启后「1.买菜」回车补「\\n2.」；本行不是序号则照常回车。"""
+    r.open("rime_ice")
+    try:
+        yiwei_file(r, "listnum.enabled", None)
+        wait_flags()
+        r.key("1"); r.key("."); r.type("maicai"); r.key(" "); r.clear()
+        r.key("RET")
+        assert r.commit() == "", "默认关闭，回车不补号"
+        yiwei_file(r, "listnum.enabled", "1")
+        wait_flags()
+        r.key("1"); r.key("."); r.type("maicai"); r.key(" "); r.clear()
+        r.key("RET")
+        assert r.commit() == "\n2.", "开启后回车补 2."
+        r.key("RET")
+        assert r.commit() == "", "补完的新行再回车不重复补"
+    finally:
+        yiwei_file(r, "listnum.enabled", None)
