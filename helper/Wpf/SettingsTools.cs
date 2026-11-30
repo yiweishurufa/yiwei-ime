@@ -214,6 +214,8 @@ namespace Yiwei
                 "正在体检，约几秒…", () => PerfCheck.Run().ToString(), null, false);
             yield return CheckBlock("词库体检", "检查屏蔽词、个人纠错规则和我的词条里的重复、格式错误（只读，不改文件）", "检查", Ui.SymbolRegular.Stethoscope24,
                 "正在检查词库…", () => DictHealth.Run(), r => r.Contains("没有发现问题"), true);
+            yield return K.Card("清理重复的屏蔽词和纠错规则", "删掉重复行和「错码=正码」的无效规则，原文件备份为 .bak（我的词条不动）",
+                K.Btn("清理", () => { var n = DictHealth.Clean(); Toast(n == 0 ? "没有需要清理的行" : "已清理 " + n + " 行，原文件已备份为 .bak"); }), Ui.SymbolRegular.Broom24);
         }
 
         /// <summary>一个「点按钮 → 检查 → 显示结果」的卡片：加载中、出错（可重试）、没问题（空状态）三种状态都有样子。</summary>

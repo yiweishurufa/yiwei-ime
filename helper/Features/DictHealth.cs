@@ -65,6 +65,43 @@ namespace Yiwei
             return issues;
         }
 
+        /// <summary>一键清理：删掉屏蔽词、纠错规则里的重复行和「错码=正码」的无效规则，先备份为 .bak。返回清理条数。</summary>
+        public static int Clean()
+        {
+            int n = 0;
+            n += CleanFile(Paths.BlockedFile, s => s);
+            n += CleanFile(Paths.CorrectionsFile, s =>
+            {
+                var p = s.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length == 2 && p[0] == p[1]) return null;
+                return p.Length == 2 ? p[0] + " " + p[1] : s;
+            });
+            return n;
+        }
+
+        static int CleanFile(string path, Func<string, string> norm)
+        {
+            try
+            {
+                if (!File.Exists(path)) return 0;
+                var lines = File.ReadAllText(path, Encoding.UTF8).Replace("\r", "").Split('\n');
+                var seen = new HashSet<string>(); var keep = new List<string>(); int removed = 0;
+                foreach (var raw in lines)
+                {
+                    var s = raw.Trim();
+                    if (s.Length == 0 || s.StartsWith("#")) { keep.Add(raw); continue; }
+                    var k = norm(s);
+                    if (k == null || !seen.Add(k)) { removed++; continue; }
+                    keep.Add(raw);
+                }
+                if (removed == 0) return 0;
+                File.Copy(path, path + ".bak", true);
+                File.WriteAllText(path, string.Join("\n", keep), new UTF8Encoding(false));
+                return removed;
+            }
+            catch (Exception e) { Log.Write("DictHealth.Clean: " + e.Message); return 0; }
+        }
+
         public static string Run()
         {
             string Read(string f) { try { return File.Exists(f) ? File.ReadAllText(f, Encoding.UTF8) : ""; } catch { return ""; } }
