@@ -50,6 +50,9 @@ namespace Yiwei
             var blocked = new HashSet<string>((blockedText ?? "").Split('\n').Select(x => x.Trim()).Where(x => x.Length > 0 && !x.StartsWith("#")));
             foreach (var w in entries.Select(x => x.Word).Distinct())
                 if (blocked.Contains(w)) issues.Add("我的词条「" + w + "」同时在屏蔽词里，不会出现");
+            // 同一个词、同一拼音写了多次：多余的一行没有作用
+            foreach (var g in entries.GroupBy(x => x.Word + "\t" + x.Pinyin).Where(g => g.Count() > 1))
+                issues.Add("我的词条「" + g.First().Word + "」拼音「" + g.First().Pinyin + "」重复了 " + g.Count() + " 次，留一行即可");
             // 拼音和自动注音不一致：可能打错（多音字、方言读音也会提示，仅供核对）
             foreach (var e in entries)
             {
