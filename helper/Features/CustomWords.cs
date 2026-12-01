@@ -79,6 +79,17 @@ namespace Yiwei
                 var line = raw.Replace("\uFEFF", "").Replace("\u200B", "").Replace("\u200D", "").Normalize(NormalizationForm.FormKC).Trim(); // 去掉 BOM/零宽字符（txt 导入常带）；全角字母/数字/空格也认
                 if (line.Length == 0 || line[0] == '#') continue;
                 var tok = line.Split(new[] { ' ', '\t', '\u3000' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+                if (tok.Count >= 2 && !AddWord.Cjk.IsMatch(tok[0]) && Regex.IsMatch(tok[0], "^[A-Za-z'\u2019]+$"))
+                {   // 搬家：别的输入法导出的「拼音在前」格式（ni'hao 你好 / ni hao 你好 100）也认
+                    int ci = tok.FindIndex(t => AddWord.Cjk.IsMatch(t));
+                    if (ci > 0)
+                    {
+                        var w = tok[ci];
+                        var rest = tok.Skip(ci + 1).ToList();
+                        tok = tok.Take(ci).Concat(rest).ToList();
+                        tok.Insert(0, w);
+                    }
+                }
                 var word = tok[0];
                 tok.RemoveAt(0);
                 long weight = DefaultWeight;
