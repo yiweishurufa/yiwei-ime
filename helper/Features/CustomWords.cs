@@ -22,6 +22,14 @@ namespace Yiwei
 
         public static string FilePath => Path.Combine(Paths.UserDir, "yiwei_dicts", "yiwei." + DictId + ".dict.yaml");
 
+        /// <summary>读用户选的文本文件：先按严格 UTF-8（含 BOM），不合法就按 GBK（Windows 记事本旧文件常见），避免导入乱码。</summary>
+        public static string ReadTextFile(string path)
+        {
+            var bytes = File.ReadAllBytes(path);
+            try { return new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF'); }
+            catch (DecoderFallbackException) { return Encoding.GetEncoding(936).GetString(bytes); }
+        }
+
         public sealed class Entry { public string Word, Pinyin; public long Weight; }
 
         /// <summary>读用户文件夹里现有的词条（没有文件 = 空）。</summary>

@@ -133,7 +133,7 @@ namespace Yiwei
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
-                    var text = System.IO.File.ReadAllText(dlg.FileName, System.Text.Encoding.UTF8);
+                    var text = CustomWords.ReadTextFile(dlg.FileName);
                     int n = text.Split('\n').Count(l => l.Trim().Length > 0 && !l.TrimStart().StartsWith("#"));
                     box.Text = (box.Text.Length > 0 && !box.Text.EndsWith("\n") ? box.Text + "\r\n" : box.Text) + text.TrimEnd();
                     msg.Text = "已读入 " + n + " 行，检查后点「保存并生效」（重复的词会自动去掉）";
@@ -146,7 +146,7 @@ namespace Yiwei
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
-                    var words = TextLearn.Extract(System.IO.File.ReadAllText(dlg.FileName, System.Text.Encoding.UTF8));
+                    var words = TextLearn.Extract(CustomWords.ReadTextFile(dlg.FileName));
                     var have = new HashSet<string>(box.Text.Split('\n').Select(l => l.Trim().Split(' ', '\t')[0]));
                     words = words.Where(w => !have.Contains(w)).ToList();
                     if (words.Count == 0) { msg.Text = "没找到反复出现（≥3 次）的新词"; return; }
