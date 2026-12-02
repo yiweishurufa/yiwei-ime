@@ -177,7 +177,29 @@ namespace Yiwei
                 try { System.IO.File.WriteAllText(dlg.FileName, box.Text, new System.Text.UTF8Encoding(false)); msg.Text = "已导出到 " + dlg.FileName; }
                 catch (Exception ex) { msg.Text = "导出失败：" + ex.Message; Log.Write("custom words export: " + ex.Message); }
             });
+            // 词条一多就难找：查找框（词或拼音，回车/按钮跳到下一处）+ 实时条数
+            var count = K.Text("", 12, true);
+            void UpdateCount() { int n = box.Text.Split('\n').Count(l => l.Trim().Length > 0 && !l.TrimStart().StartsWith("#")); count.Text = "共 " + n + " 行"; }
+            UpdateCount(); box.TextChanged += (a, b) => UpdateCount();
+            var find = new TextBox { Width = 160, Margin = new Thickness(0, 0, 8, 0), ToolTip = "输入词或拼音，回车跳到下一处" };
+            void FindNext()
+            {
+                var q = find.Text.Trim(); if (q.Length == 0) return;
+                int from = box.SelectionStart + box.SelectionLength;
+                int i = box.Text.IndexOf(q, Math.Min(from, box.Text.Length), StringComparison.OrdinalIgnoreCase);
+                bool wrapped = false;
+                if (i < 0) { i = box.Text.IndexOf(q, StringComparison.OrdinalIgnoreCase); wrapped = i >= 0; }
+                if (i < 0) { msg.Text = "没找到「" + q + "」"; return; }
+                box.Focus(); box.Select(i, q.Length); box.ScrollToLine(box.GetLineIndexFromCharacterIndex(i));
+                msg.Text = wrapped ? "已从头继续查找" : "";
+                find.Focus();
+            }
+            find.KeyDown += (a, e) => { if (e.Key == System.Windows.Input.Key.Enter) { FindNext(); e.Handled = true; } };
+            var findBtn = K.Btn("查找", FindNext);
+            var findRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
+            findRow.Children.Add(find); findRow.Children.Add(findBtn); count.Margin = new Thickness(12, 0, 0, 0); count.VerticalAlignment = VerticalAlignment.Center; findRow.Children.Add(count);
             var sp = new StackPanel();
+            sp.Children.Add(findRow);
             sp.Children.Add(K.WithPlaceholder(box, "还没有自己的词条。一行一条，例如：一维输入法 yi wei shu ru fa\n也可以点下面的「导入 txt」「从文章学词」「导入细胞词库」。"));
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
             imp.Margin = new Thickness(8, 0, 0, 0); exp.Margin = new Thickness(8, 0, 0, 0);
