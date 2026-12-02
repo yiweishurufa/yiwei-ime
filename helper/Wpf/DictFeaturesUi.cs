@@ -177,6 +177,12 @@ namespace Yiwei
                 try { System.IO.File.WriteAllText(dlg.FileName, box.Text, new System.Text.UTF8Encoding(false)); msg.Text = "已导出到 " + dlg.FileName; }
                 catch (Exception ex) { msg.Text = "导出失败：" + ex.Message; Log.Write("custom words export: " + ex.Message); }
             });
+            var sort = K.Btn("整理排序", () =>
+            {
+                var before = box.Text;
+                box.Text = CustomWords.SortText(before);
+                msg.Text = box.Text == before ? "已经是整齐的了" : "已按拼音排好（还没保存，满意再点「保存并生效」）";
+            });
             // 词条一多就难找：查找框（词或拼音，回车/按钮跳到下一处）+ 实时条数
             var count = K.Text("", 12, true);
             void UpdateCount() { int n = box.Text.Split('\n').Count(l => l.Trim().Length > 0 && !l.TrimStart().StartsWith("#")); count.Text = "共 " + n + " 行"; }
@@ -203,7 +209,7 @@ namespace Yiwei
             sp.Children.Add(K.WithPlaceholder(box, "还没有自己的词条。一行一条，例如：一维输入法 yi wei shu ru fa\n也可以点下面的「导入 txt」「从文章学词」「导入细胞词库」。"));
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
             imp.Margin = new Thickness(8, 0, 0, 0); exp.Margin = new Thickness(8, 0, 0, 0);
-            row.Children.Add(save); row.Children.Add(imp); row.Children.Add(exp); learn.Margin = new Thickness(8, 0, 0, 0); row.Children.Add(learn); cell.Margin = new Thickness(8, 0, 0, 0); row.Children.Add(cell);
+            row.Children.Add(save); sort.Margin = new Thickness(8, 0, 0, 0); row.Children.Add(sort); row.Children.Add(imp); row.Children.Add(exp); learn.Margin = new Thickness(8, 0, 0, 0); row.Children.Add(learn); cell.Margin = new Thickness(8, 0, 0, 0); row.Children.Add(cell);
             sp.Children.Add(row);
             msg.Margin = new Thickness(0, 6, 0, 0);
             sp.Children.Add(msg);

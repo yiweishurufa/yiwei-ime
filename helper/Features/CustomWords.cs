@@ -68,6 +68,16 @@ namespace Yiwei
             return sb.ToString().Normalize(NormalizationForm.FormC);
         }
 
+        /// <summary>整理编辑框文本：去掉空行，按拼音（没写拼音的按词）排序，注释行放最前；只改排版，不改内容。</summary>
+        public static string SortText(string text)
+        {
+            var lines = (text ?? "").Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None).Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
+            var comments = lines.Where(l => l[0] == '#');
+            string Key(string l) { var t = l.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries); return t.Length >= 2 && Syllables.IsMatch(t[1]) ? t[1] + " " + t[0] : t[0]; }
+            var body = lines.Where(l => l[0] != '#').OrderBy(Key, StringComparer.Ordinal).ThenBy(l => l, StringComparer.Ordinal);
+            return string.Join("\r\n", comments.Concat(body));
+        }
+
         public static List<Entry> Parse(string text, List<string> errors)
         {
             var result = new List<Entry>();
