@@ -110,7 +110,16 @@ namespace Yiwei
             string Read(string f) { try { return File.Exists(f) ? File.ReadAllText(f, Encoding.UTF8) : ""; } catch { return ""; } }
             var issues = Check(Read(Paths.BlockedFile), Read(Paths.CorrectionsFile));
             try { issues.AddRange(CheckMine(CustomWords.Load(), Read(Paths.BlockedFile))); } catch { }
-            return issues.Count == 0 ? "屏蔽词、纠错规则和我的词条没有发现问题 👍"
+            try
+            {
+                var build = Path.Combine(Paths.UserDir, "build");
+                if (Directory.Exists(build))
+                    foreach (var f in Directory.GetFiles(build, "*.bin"))
+                        if (new FileInfo(f).Length == 0)
+                            issues.Add("编译词库 " + Path.GetFileName(f) + " 是空文件（可能造成无候选框）：删掉 build 文件夹里的它，再右键语言栏「重新部署」");
+            }
+            catch { }
+            return issues.Count == 0 ? "屏蔽词、纠错规则、我的词条和编译词库没有发现问题 👍"
                 : "发现 " + issues.Count + " 处问题：\n· " + string.Join("\n· ", issues.Take(30));
         }
     }

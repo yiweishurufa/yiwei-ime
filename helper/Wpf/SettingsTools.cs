@@ -212,7 +212,7 @@ namespace Yiwei
             // 34 性能体检 / #10 词库体检（v2：未开始 → 正在检查 → 结果 / 没问题 / 出错 三种状态）
             yield return CheckBlock("性能体检", "测内存、每次按键出候选的耗时、词库大小，并给出建议（只在本机计算）", "开始体检", Ui.SymbolRegular.HeartPulse24,
                 "正在体检，约几秒…", () => PerfCheck.Run().ToString(), null, false);
-            yield return CheckBlock("词库体检", "检查屏蔽词、个人纠错规则和我的词条里的重复、格式错误（只读，不改文件）", "检查", Ui.SymbolRegular.Stethoscope24,
+            yield return CheckBlock("词库体检", "检查屏蔽词、个人纠错规则、我的词条里的重复，以及编译词库是否损坏、格式错误（只读，不改文件）", "检查", Ui.SymbolRegular.Stethoscope24,
                 "正在检查词库…", () => DictHealth.Run(), r => r.Contains("没有发现问题"), true);
             yield return K.Card("清理重复的屏蔽词和纠错规则", "删掉重复行和「错码=正码」的无效规则，原文件备份为 .bak（我的词条不动）",
                 K.Btn("清理", () => { var n = DictHealth.Clean(); Toast(n == 0 ? "没有需要清理的行" : "已清理 " + n + " 行，原文件已备份为 .bak"); }), Ui.SymbolRegular.Broom24);
