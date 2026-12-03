@@ -70,6 +70,7 @@ namespace Yiwei
                 SystemTheme.StartWatching();
                 UiTheme.Init(_app);
 
+                DeployTimes.RemoveEmptyBuildFiles();
                 _snippets = new SnippetPanel();
                 _ai = new AiPanel();
                 _toast = new ImeToast();

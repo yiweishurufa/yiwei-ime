@@ -542,6 +542,23 @@ namespace Yiwei
             }
         }
 
+        /// <summary>Zero-byte compiled tables crash the server on load (no candidate window); delete them so the next deploy rebuilds.</summary>
+        public static void RemoveEmptyBuildFiles()
+        {
+            try
+            {
+                var build = Path.Combine(Paths.UserDir, "build");
+                if (!Directory.Exists(build)) return;
+                foreach (var f in Directory.GetFiles(build, "*.bin"))
+                {
+                    if (new FileInfo(f).Length != 0) continue;
+                    File.Delete(f);
+                    Log.Write("removed empty compiled file: " + Path.GetFileName(f));
+                }
+            }
+            catch (Exception e) { Log.Write("empty build files: " + e.Message); }
+        }
+
         public static void Record(TimeSpan took)
         {
             lock (Gate)
