@@ -115,8 +115,8 @@ namespace Yiwei
                 var build = Path.Combine(Paths.UserDir, "build");
                 if (Directory.Exists(build))
                     foreach (var f in Directory.GetFiles(build, "*.bin"))
-                        if (new FileInfo(f).Length == 0)
-                            issues.Add("编译词库 " + Path.GetFileName(f) + " 是空文件（可能造成无候选框）：删掉 build 文件夹里的它，再右键语言栏「重新部署」");
+                        if (DeployTimes.IsBrokenBin(f))
+                            issues.Add("编译词库 " + Path.GetFileName(f) + " 已损坏（空文件、被截断或格式不对，可能造成无候选框；助手下次启动也会自动清理）：删掉 build 文件夹里的它，再右键语言栏「重新部署」");
             }
             catch { }
             return issues.Count == 0 ? "屏蔽词、纠错规则、我的词条和编译词库没有发现问题 👍"

@@ -560,7 +560,7 @@ namespace Yiwei
         }
 
         /// <summary>Empty, truncated, or not starting with the "Rime::" format tag (table/prism/reverse bins all do).</summary>
-        static bool IsBrokenBin(string path)
+        internal static bool IsBrokenBin(string path)
         {
             try
             {
