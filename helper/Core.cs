@@ -551,12 +551,26 @@ namespace Yiwei
                 if (!Directory.Exists(build)) return;
                 foreach (var f in Directory.GetFiles(build, "*.bin"))
                 {
-                    if (new FileInfo(f).Length != 0) continue;
+                    if (!IsBrokenBin(f)) continue;
                     File.Delete(f);
-                    Log.Write("removed empty compiled file: " + Path.GetFileName(f));
+                    Log.Write("removed broken compiled file: " + Path.GetFileName(f));
                 }
             }
             catch (Exception e) { Log.Write("empty build files: " + e.Message); }
+        }
+
+        /// <summary>Empty, truncated, or not starting with the "Rime::" format tag (table/prism/reverse bins all do).</summary>
+        static bool IsBrokenBin(string path)
+        {
+            try
+            {
+                if (new FileInfo(path).Length < 32) return true;
+                var head = new byte[6];
+                using (var fs = File.OpenRead(path))
+                    if (fs.Read(head, 0, 6) < 6) return true;
+                return System.Text.Encoding.ASCII.GetString(head) != "Rime::";
+            }
+            catch { return false; }
         }
 
         public static void Record(TimeSpan took)
