@@ -559,6 +559,29 @@ namespace Yiwei
             catch (Exception e) { Log.Write("empty build files: " + e.Message); }
         }
 
+        /// <summary>Compiled tables made by another librime build can crash the server on load. When rime.dll changes since the last start, drop build/*.bin so the next deploy rebuilds them.</summary>
+        public static void RemoveStaleBuildFiles()
+        {
+            try
+            {
+                var dll = Path.Combine(Paths.InstallDir, "rime.dll");
+                if (!File.Exists(dll)) return;
+                var fi = new FileInfo(dll);
+                var stamp = System.Diagnostics.FileVersionInfo.GetVersionInfo(dll).FileVersion + "|" + fi.Length;
+                var stampFile = Path.Combine(Paths.YiweiDir, "rime-stamp.txt");
+                var old = File.Exists(stampFile) ? File.ReadAllText(stampFile).Trim() : null;
+                if (old == stamp) return;
+                File.WriteAllText(stampFile, stamp);
+                if (old == null) return; // first run: nothing to compare with
+                var build = Path.Combine(Paths.UserDir, "build");
+                if (!Directory.Exists(build)) return;
+                int n = 0;
+                foreach (var f in Directory.GetFiles(build, "*.bin")) { File.Delete(f); n++; }
+                Log.Write("rime.dll changed (" + old + " -> " + stamp + "), removed " + n + " compiled files");
+            }
+            catch (Exception e) { Log.Write("stale build files: " + e.Message); }
+        }
+
         /// <summary>Empty, truncated, or not starting with the "Rime::" format tag (table/prism/reverse bins all do).</summary>
         internal static bool IsBrokenBin(string path)
         {
