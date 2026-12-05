@@ -146,7 +146,7 @@ def install_rime_ice():
 # 同字同音时上面的权重生效。词库里只有雾凇没有的词，和一维有意校准的词（base 里 盐城 1、长治 2 这类明显偏低的；
 # ext/腾讯里统一的 100），所以放在 base 前面只会改这些校准过的词，其余 base 词照旧。
 # 助手（Features/DomainDicts.cs）在词库更新/标准词库改写用户文件夹的 rime_ice.dict.yaml 后用同一规则补回。
-DOMAIN_DICTS = ["spoken", "geo", "world", "poetry", "idiom", "history", "science", "medical", "law", "finance", "it", "food", "nature", "brand"]
+DOMAIN_DICTS = ["spoken", "geo", "world", "poetry", "idiom", "history", "science", "medical", "law", "finance", "it", "food", "nature", "brand", "symbol"]
 DOMAIN_BEGIN = "  # >>> 一维分类词库（设置 → 词库 →「分类词库」可关）"
 DOMAIN_END = "  # <<< 一维分类词库"
 

@@ -39,6 +39,7 @@ namespace Yiwei
             new Domain("food", "饮食", "菜名、食材、小吃"),
             new Domain("nature", "动植物", "动物、植物、花卉"),
             new Domain("brand", "品牌机构", "品牌、企业、高校、机构"),
+            new Domain("symbol", "符号", "按名称拼音打符号：dui gou → √"),
         };
 
         const string Begin = "  # >>> 一维分类词库（设置 → 词库 →「分类词库」可关）";

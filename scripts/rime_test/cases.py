@@ -871,6 +871,18 @@ def custom_words(r):
 
 
 @case
+def symbol_names(r):
+    """符号词库（yiwei.symbol）：按名称拼音打符号，出现在候选里但不抢首选。"""
+    def top(code, n=9):
+        r.type(code); t = r.texts(n); r.clear(); return t
+    r.reopen("rime_ice")
+    for code, sym in (("duigou", "√"), ("jiantou", "➤"), ("sanjiaoxing", "△"), ("shengluehao", "…"), ("shumínghao".replace("í", "i"), "《》")):
+        got = top(code, 12)
+        assert sym in got, (code, got)
+    assert top("duigou", 1) != ["√"], "符号不应抢首选"
+
+
+@case
 def poetry_link(r):
     """诗句联想（yiwei_poetry.lua）：上句首选不变、第 2 位补整联并注明出处；上句上屏后打下句首字母出下句；可关。"""
     def page(code, n=4):

@@ -23,6 +23,7 @@ python3 scripts/data_gen/lexicon/build.py <雾凇数据目录（含 cn_dicts/）
 | yiwei.medical / law / finance / it / food | 行业术语 | THUOCL 医学、法律、财经、IT、饮食（MIT） |
 | yiwei.nature | 动植物 | THUOCL 动物（MIT）；一维整理的植物 |
 | yiwei.brand | 品牌机构 | 一维整理；THUOCL 汽车（MIT） |
+| yiwei.symbol | 符号（对勾、箭头、括号、希腊字母等按名称拼音输入） | 一维手写 |
 | ../lua/yiwei_poetry_data.lua | 诗句联想表 | chinese-poetry（MIT） |
 
 许可证原文：THUOCL https://github.com/thunlp/THUOCL/blob/master/LICENSE （MIT，© 2018 THUNLP）；

@@ -1,0 +1,142 @@
+# 一维输入法 · 分类词库「符号」：按名称拼音直接打符号（dui gou → √，jian tou → ➤），不抢首选，排在同音词后面
+# 一维手写；设置 → 词库 →「分类词库」可整体或按领域关闭
+---
+name: yiwei.symbol
+version: "2026.12.05"
+sort: by_weight
+...
+√	dui gou	1
+✓	dui gou	1
+✔	dui gou	1
+×	cha hao	1
+✗	cha hao	1
+✘	cha hao	1
+×	cheng hao	1
+÷	chu hao	1
+±	zheng fu hao	1
+≈	yue deng yu	1
+≈	da yue deng yu	1
+≠	bu deng yu	1
+≥	da yu deng yu	1
+≤	xiao yu deng yu	1
+∞	wu qiong	1
+∞	wu qiong da	1
+π	yuan zhou lv	1
+°	du	1
+℃	she shi du	1
+℉	hua shi du	1
+²	ping fang	1
+³	li fang	1
+‰	qian fen hao	1
+%	bai fen hao	1
+∑	qiu he	1
+√	gen hao	1
+∠	jiao	1
+∴	suo yi	1
+∵	yin wei	1
+←	zuo jian tou	1
+→	you jian tou	1
+↑	shang jian tou	1
+↓	xia jian tou	1
+↔	zuo you jian tou	1
+↕	shang xia jian tou	1
+⇒	tui chu	1
+⇔	deng jia	1
+★	xing xing	1
+☆	xing xing	1
+★	wu jiao xing	1
+☆	wu jiao xing	1
+♥	ai xin	1
+♡	ai xin	1
+❤	ai xin	1
+♥	hong xin	1
+○	yuan quan	1
+●	yuan dian	1
+◎	tong xin yuan	1
+□	fang kuang	1
+■	fang kuai	1
+△	san jiao xing	1
+▲	san jiao xing	1
+▽	dao san jiao	1
+◆	ling xing	1
+◇	ling xing	1
+♪	yin fu	1
+♫	yin fu	1
+☀	tai yang	1
+☾	yue liang	1
+☁	yun	1
+☂	yu san	1
+☎	dian hua	1
+✂	jian dao	1
+✉	xin feng	1
+✈	fei ji	1
+☺	xiao lian	1
+☹	ku lian	1
+♀	nv xing	1
+♂	nan xing	1
+©	ban quan	1
+®	zhu ce	1
+™	shang biao	1
+§	zhang jie	1
+¶	duan luo	1
+€	ou yuan	1
+£	ying bang	1
+¥	ren min bi	1
+¥	ri yuan	1
+$	mei yuan	1
+¢	mei fen	1
+№	hao ma	1
+…	sheng lue hao	1
+—	po zhe hao	1
+·	jian ge hao	1
+「」	zhi jiao yin hao	1
+『』	shuang zhi jiao yin hao	1
+《》	shu ming hao	1
+〈〉	dan shu ming hao	1
+【】	fang tou kuo hao	1
+〔〕	gui jia kuo hao	1
+〖〗	shuang fang tou kuo hao	1
+“”	shuang yin hao	1
+‘’	dan yin hao	1
+※	can kao biao	1
+〇	ling	1
+Ⅰ	luo ma shu zi yi	1
+Ⅱ	luo ma shu zi er	1
+Ⅲ	luo ma shu zi san	1
+Ⅳ	luo ma shu zi si	1
+Ⅴ	luo ma shu zi wu	1
+①	yuan quan shu zi yi	1
+②	yuan quan shu zi er	1
+③	yuan quan shu zi san	1
+④	yuan quan shu zi si	1
+⑤	yuan quan shu zi wu	1
+α	a er fa	1
+β	bei ta	1
+γ	ga ma	1
+δ	de er ta	1
+θ	xi ta	1
+λ	lan mu da	1
+μ	miu	1
+σ	xi ge ma	1
+φ	fai	1
+ω	ou mei ga	1
+Ω	ou mu	1
+←	fan hui	1
+☑	gou xuan kuang	1
+☐	kong xuan kuang	1
+♠	hei tao	1
+♣	mei hua	1
+♦	fang kuai	1
+✿	hua duo	1
+❀	hua duo	1
+☯	tai ji	1
+✌	sheng li	1
+☮	he ping	1
+⚡	shan dian	1
+⚠	jing gao	1
+⚙	she zhi	1
+✦	si jiao xing	1
+✧	si jiao xing	1
+➤	jian tou	1
+➜	jian tou	1
+➔	jian tou	1
