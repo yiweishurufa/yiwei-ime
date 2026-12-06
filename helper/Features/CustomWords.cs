@@ -26,8 +26,20 @@ namespace Yiwei
         public static string ReadTextFile(string path)
         {
             var bytes = File.ReadAllBytes(path);
-            try { return new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF'); }
-            catch (DecoderFallbackException) { return Encoding.GetEncoding(936).GetString(bytes); }
+            string text;
+            try { text = new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF'); }
+            catch (DecoderFallbackException) { text = Encoding.GetEncoding(936).GetString(bytes); }
+            return StripRimeHeader(text);
+        }
+
+        /// <summary>Rime 词典（.dict.yaml）开头有 --- … ... 的说明头，导入时去掉，只留词条行。</summary>
+        public static string StripRimeHeader(string text)
+        {
+            if (!text.TrimStart().StartsWith("---")) return text;
+            var lines = text.Replace("\r\n", "\n").Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+                if (lines[i].TrimEnd() == "...") return string.Join("\n", lines.Skip(i + 1));
+            return text;
         }
 
         public sealed class Entry { public string Word, Pinyin; public long Weight; }

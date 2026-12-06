@@ -129,7 +129,7 @@ namespace Yiwei
             });
             var imp = K.Btn("导入 txt…", () =>
             {
-                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "文本文件 (*.txt)|*.txt|所有文件|*.*", Title = "导入词条（一行一条：词 拼音 权重）" };
+                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "文本或 Rime 词典 (*.txt;*.yaml)|*.txt;*.yaml|所有文件|*.*", Title = "导入词条（一行一条：词 拼音 权重；也可选 Rime 的 .dict.yaml）" };
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
