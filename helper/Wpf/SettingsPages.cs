@@ -27,6 +27,9 @@ namespace Yiwei
         {
             var p = new StackPanel();
             p.Children.Add(K.PageTitle("常规"));
+            p.Children.Add(K.Card("设置显示范围", "觉得设置太多？「极简」只留常规、输入方案、外观、词库、关于；「标准」再加快捷输入、快捷键、常用语、工具、统计；「全开」是全部。只收起左边的页，功能都还在，搜索照样能搜到",
+                K.Segmented(new[] { new KeyValuePair<string, string>("simple", "极简"), new KeyValuePair<string, string>("standard", "标准"), new KeyValuePair<string, string>("full", "全开") },
+                    S.SettingsLevel ?? "full", v => { S.SettingsLevel = v; Save(); ApplyLevel(); }), Ui.SymbolRegular.Filter24));
             p.Children.Add(K.Section("输入习惯", "打字时的小帮手，全部在本机完成"));
             p.Children.Add(K.Card("括号自动配对", "中文标点下输入（ 【 《 「 “ ‘ 时自动补上右半边，光标停在中间；终端、代码编辑器和游戏里不配对",
                 K.Toggle(S.AutoPair, v => { S.AutoPair = v; }), Ui.SymbolRegular.Document24));

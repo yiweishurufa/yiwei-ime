@@ -255,6 +255,8 @@ namespace Yiwei
         public string VoiceLanguage { get; set; } = "auto";
         public bool VoiceRemoveFillers { get; set; } = true;
         public bool VoicePanguSpacing { get; set; } = true;
+        /// <summary>设置窗口显示范围：simple 极简 / standard 标准 / full 全开（默认全开，只收起左侧导航里的页，功能不删）。</summary>
+        public string SettingsLevel { get; set; } = "full";
 
         // 简繁
         public bool Traditional { get; set; } = false;

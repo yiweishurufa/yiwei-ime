@@ -16,7 +16,7 @@ namespace Yiwei
         sealed class PageDef
         {
             public string Name, Group; public Ui.SymbolRegular Icon; public Func<StackPanel> Build;
-            public ScrollViewer View; public ListBoxItem Nav; public Border Bar;
+            public ScrollViewer View; public ListBoxItem Nav; public Border Bar; public ListBoxItem Head;
         }
 
         sealed class SearchEntry { public string Page, Title, Text; public Border Card; public override string ToString() => string.IsNullOrEmpty(Page) ? Title : Title + "　·　" + Page; }
@@ -101,7 +101,7 @@ namespace Yiwei
 
             Content = root;
 
-            string group = null;
+            string group = null; ListBoxItem curHead = null;
             foreach (var p in _pages)
             {
                 if (p.Group != group)
@@ -110,8 +110,10 @@ namespace Yiwei
                     // 组名：不可选、不可聚焦的小标题
                     var head = K.Text(group, Tok.Caption, true, FontWeights.SemiBold);
                     head.Margin = new Thickness(Tok.S12, _nav.Items.Count == 0 ? 0 : Tok.S16, 0, Tok.S4);
-                    _nav.Items.Add(new ListBoxItem { Content = head, IsEnabled = false, Focusable = false, IsHitTestVisible = false, Padding = new Thickness(0), Background = Brushes.Transparent });
+                    curHead = new ListBoxItem { Content = head, IsEnabled = false, Focusable = false, IsHitTestVisible = false, Padding = new Thickness(0), Background = Brushes.Transparent };
+                    _nav.Items.Add(curHead);
                 }
+                p.Head = curHead;
                 var item = new ListBoxItem { Padding = new Thickness(0), Tag = p, Margin = new Thickness(0, 1, 0, 1) };
                 System.Windows.Automation.AutomationProperties.SetName(item, p.Name);
                 System.Windows.Automation.AutomationProperties.SetHelpText(item, K.PageInfo.TryGetValue(p.Name, out var info) ? info.Desc : "");
@@ -140,6 +142,7 @@ namespace Yiwei
             // build every page once so search can see every setting
             foreach (var p in _pages) BuildPage(p);
             _nav.SelectedItem = _pages[0].Nav;
+            ApplyLevel();
 
             _results.Child = K.CardBorder(_resultList, new Thickness(4));
             _results.PlacementTarget = _search;
@@ -197,6 +200,7 @@ namespace Yiwei
 
         void ShowPage(PageDef p)
         {
+            if (p.Nav.Visibility != Visibility.Visible) { p.Nav.Visibility = Visibility.Visible; _forceShown.Add(p); RefreshHeads(); } // 被收起的页：搜索/跳转到时临时显示
             bool changed = _current != p;
             _host.Content = p.View;
             p.View.ScrollToTop();
@@ -217,6 +221,27 @@ namespace Yiwei
                 if (!Motion.Enabled) { st.BeginAnimation(ScaleTransform.ScaleYProperty, null); st.ScaleY = on ? 1 : 0; return; }
                 st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(on ? 1 : 0, on ? Tok.Slow : Tok.Fast) { EasingFunction = Tok.Decelerate });
             }
+        }
+
+        static readonly string[] SimplePages = { "常规", "输入方案", "外观", "词库", "关于" };
+        static readonly string[] StandardPages = { "常规", "输入方案", "快捷输入", "快捷键", "外观", "常用语", "词库", "工具", "统计", "关于" };
+        readonly HashSet<PageDef> _forceShown = new HashSet<PageDef>();
+
+        /// <summary>按「设置显示范围」收起左侧导航里的页（只收起不删除，搜索和跳转仍能到）。</summary>
+        void ApplyLevel()
+        {
+            var level = S.SettingsLevel ?? "full";
+            var keep = level == "simple" ? SimplePages : level == "standard" ? StandardPages : null;
+            _forceShown.Clear();
+            foreach (var p in _pages)
+                p.Nav.Visibility = keep == null || keep.Contains(p.Name) ? Visibility.Visible : Visibility.Collapsed;
+            RefreshHeads();
+        }
+
+        void RefreshHeads()
+        {
+            foreach (var h in _pages.Select(x => x.Head).Distinct())
+                h.Visibility = _pages.Any(x => x.Head == h && x.Nav.Visibility == Visibility.Visible) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public void GoTo(string page)
