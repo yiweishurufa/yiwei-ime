@@ -780,9 +780,13 @@ namespace Yiwei
         /// <summary>Highlight corner radius actually written: 蓝色胶囊 is always a capsule.</summary>
         public static int HilitedRadius(Settings s) => Brand.IsPill(s.ColorScheme) ? 99 : s.HilitedCornerRadius;
 
+        /// <summary>传统色（trad_*）的浅色方案，深色版是同名加 _dark。</summary>
+        public static bool IsTradLight(string id) => id != null && id.StartsWith("trad_") && !id.EndsWith("_dark");
+
         public static string DarkSchemeFor(Settings s)
         {
             var chosen = string.IsNullOrEmpty(s.ColorSchemeDark) ? AutoChoice : s.ColorSchemeDark;
+            if (IsTradLight(s.ColorScheme) && chosen == AutoChoice) return s.ColorScheme + "_dark";
             if (s.FollowSystemDark)
             {
                 var b = Brand.FromScheme(s.ColorScheme);

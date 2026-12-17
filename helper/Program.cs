@@ -485,7 +485,7 @@ namespace Yiwei
                     themes.DropDownItems.Add(new ToolStripMenuItem("一维 · " + b.Name, Swatch(b.Rgb), (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });
                 }
                 themes.DropDownItems.Add(new ToolStripSeparator());
-                foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null))
+                foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null && !(kv.Key.StartsWith("trad_") && kv.Key.EndsWith("_dark"))))
                 {
                     var id = kv.Key;
                     themes.DropDownItems.Add(new ToolStripMenuItem(kv.Value, null, (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });

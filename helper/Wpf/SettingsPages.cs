@@ -321,7 +321,21 @@ namespace Yiwei
             var cardSchemes = new Border { Child = schemeGrid };
             p.Children.Add(K.Block("候选窗配色", "默认是 v2 澄澈（高亮跟随 Windows 强调色）；旧版的蓝色胶囊和五种墨线配色都还在。深色模式下自动换成对应的深色版", cardSchemes, Ui.SymbolRegular.PaintBrush24));
 
-            var others = WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null).ToList();
+            // 传统色：12 个中国传统色（浅色卡片预览；深色模式自动换同名深色版）
+            var tradGrid = new WrapPanel();
+            foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => WeaselConfig.IsTradLight(kv.Key)))
+            {
+                var id = kv.Key;
+                var card = MiniScheme(kv.Value, WeaselConfig.SchemeColors(id));
+                card.Tag = id;
+                MarkSelected(card, S.ColorScheme == id);
+                card.MouseLeftButtonUp += (s, e) => { SelectScheme(id); if (other != null) other.SelectedIndex = -1; };
+                schemeCards.Add(card); tradGrid.Children.Add(card);
+            }
+            if (tradGrid.Children.Count > 0)
+                p.Children.Add(K.Block("传统色", "月白、竹绿、海棠红、靛青、藕荷等 12 个中国传统色，色值取自「中国色」；深色模式自动换成同名深色版", new Border { Child = tradGrid }, Ui.SymbolRegular.Color24));
+
+            var others = WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null && !WeaselConfig.IsTradLight(kv.Key) && !(kv.Key.StartsWith("trad_") && kv.Key.EndsWith("_dark"))).ToList();
             other = K.Combo(others, S.ColorScheme, id => { if (id != null) SelectScheme(id); });
             p.Children.Add(K.Card("更多配色", "经典主题、导入的主题和「我的配色」", other, Ui.SymbolRegular.Library24));
 
