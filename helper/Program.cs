@@ -485,11 +485,19 @@ namespace Yiwei
                     themes.DropDownItems.Add(new ToolStripMenuItem("一维 · " + b.Name, Swatch(b.Rgb), (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });
                 }
                 themes.DropDownItems.Add(new ToolStripSeparator());
-                foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null && !(kv.Key.StartsWith("trad_") && kv.Key.EndsWith("_dark"))))
+                foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => Brand.FromScheme(kv.Key) == null && !WeaselConfig.IsTradLight(kv.Key) && !kv.Key.StartsWith("trad_")))
                 {
                     var id = kv.Key;
                     themes.DropDownItems.Add(new ToolStripMenuItem(kv.Value, null, (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });
                 }
+                // 传统色放进二级菜单，托盘菜单不会被 12 个色名撑长；深色模式自动换同名深色版
+                var trad = new ToolStripMenuItem("传统色");
+                foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => WeaselConfig.IsTradLight(kv.Key)))
+                {
+                    var id = kv.Key;
+                    trad.DropDownItems.Add(new ToolStripMenuItem(kv.Value.Replace("传统色·", ""), null, (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });
+                }
+                if (trad.DropDownItems.Count > 0) themes.DropDownItems.Add(trad);
             };
             // 默认隐藏（设置 → 常规 → 在通知区域显示一维图标）：任务栏只留输入指示器旁的 中/英 一个图标
             _icon = new NotifyIcon { Icon = ModeIcon(true), Text = "一维输入法 · 中文", ContextMenuStrip = menu, Visible = Settings.Current.TrayIcon };
