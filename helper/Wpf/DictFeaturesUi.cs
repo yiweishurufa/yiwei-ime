@@ -42,6 +42,15 @@ namespace Yiwei
             p.Children.Add(K.Block("我的词条", "一行一条「词 拼音 权重」，拼音和权重可省（拼音自动注音，权重默认 1000000，数字越大越靠前）。例：一维输入法 yi wei shu ru fa。保存后自动重新部署，雾凇每日更新不影响",
                 CustomWordsEditor(), Ui.SymbolRegular.BookAdd24));
 
+            p.Children.Add(K.Block("从搜狗 / 微软拼音 / 百度搬家",
+                "旧输入法的词库带过来：①在旧输入法里导出自己的词库（搜狗：属性设置→词库→用户词库导出；微软拼音：设置→词库→导出）；②用开源免费的「深蓝词库转换」把它转成纯文本（目标格式选「Rime」或「拼音在前的文本」）；③回到上面「我的词条」点「导入」选这个文本。一维只读你选的文件，不联网上传，导入前可先看、不满意不保存",
+                K.Row(K.Btn("打开深蓝词库转换下载页", () =>
+                {
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://github.com/studyzy/imewlconverter/releases") { UseShellExecute = true }); }
+                    catch { Toast("打不开浏览器，请手动访问 github.com/studyzy/imewlconverter/releases"); }
+                }), K.Btn("导出文件放哪？", () => Dialogs.Info("导出的词库文件放在哪里都行，导入时在文件选择框里找到它就好。\n\n一维认这几种：\n• 每行「词 拼音 权重」（我的词条格式）\n• 每行「拼音 词 权重」（搜狗、微软拼音转出的常见格式）\n• Rime 的 .dict.yaml 词典\n• GBK 或 UTF-8 的 txt\n\n权重缺省按默认值；拼音缺省会自动注音。")) ),
+                Ui.SymbolRegular.ArrowImport24));
+
             var info = K.Text(DictUpdater.Describe(), 12, true);
             var err = DictUpdater.Load();
             if (!string.IsNullOrEmpty(err.LastError) && DateTime.TryParse(err.LastErrorAt, out var et))

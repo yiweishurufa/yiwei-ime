@@ -234,3 +234,8 @@
 - WeaselTune 0.2.9/0.3.0（12-07/09）：重装方案时先暂停 WeaselServer 释放 lunar.db、*.gram 内存映射再覆盖（os error 1224），文件一律先写临时文件再原子替换。我们 Grammar.cs 已是先改名再替换；词库更新走 Copy 覆盖 yaml（不被映射），暂无同类问题。
 - 横评：清风（默认离线零采集）、言泉（本地 1.5 亿参数模型）、水杉（Rust 全平台）。启示：「设置显示范围」极简/标准/全开，减少首次打开的信息量（今日已做）。
 - rime.im 12-12：rime-cli / plum 新一代配方管理器（Rust），可「就地部署」到小狼毫，暂不集成。
+
+## 2026-12-19 调研（来源：github.com/rime/weasel/releases/tag/0.18.0、z.weixin.qq.com 更新日志、post.smzdm.com 12-12、pinyin.sogou.com 更新日志）
+- **小狼毫 0.18.0 正式版（12-18）**：移除旧 .ime 组件、统一 TSF；候选窗用 DirectComposition 重写（修高分屏缩放/颜色错误、设备重置崩溃、候选窗跟随光标、纵向布局位置、全屏仅图标时尺寸异常、鼠标静止误触悬停选词）；新增字体设置窗口、外观动态预览；`WeaselDeployer /dict list|backup|restore|export|import`；默认配置不再给 Firefox 开 inline_preedit。我们底座仍是 82b50c9（librime 1.17.0）。**升级底座是候选稳定性问题（多屏/缩放/全屏）的最大收益项**，但要查 WeaselIPCData.h 序列化、重做 rebrand/补丁，并提醒用户装完重启电脑；需 CI 试编译后再定。
+- 微软 Store 上架 WinUI3「中文输入法」1.0：无皮肤商店/弹窗，候选框只在打字时出现，约 50 套专业词库，可导入旧词库（推荐 imewlconverter 迁移）；用户反馈 MobaXterm 连 SSH 时卡死——自绘控件程序是输入法的雷区。启示：「搬家」仍是卖点，已在设置→词库加搬家指引。
+- 微信输入法 Windows 3.0.4.16（12-11）、搜狗 16.11（Ctrl+首字母定位：句中打错时按 Ctrl+音节首字母直接跳到该处，需引擎/TSF 支持，记候选）。
