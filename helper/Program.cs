@@ -490,7 +490,7 @@ namespace Yiwei
                     var id = kv.Key;
                     themes.DropDownItems.Add(new ToolStripMenuItem(kv.Value, null, (x, y) => UseTheme(id)) { Checked = st.ColorScheme == id });
                 }
-                // 传统色放进二级菜单，托盘菜单不会被 12 个色名撑长；深色模式自动换同名深色版
+                // 传统色放进二级菜单，托盘菜单不会被 18 个色名撑长；深色模式自动换同名深色版
                 var trad = new ToolStripMenuItem("传统色");
                 foreach (var kv in WeaselConfig.BuiltinSchemes().Where(kv => WeaselConfig.IsTradLight(kv.Key)))
                 {

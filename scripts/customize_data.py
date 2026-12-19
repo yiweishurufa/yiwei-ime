@@ -88,10 +88,10 @@ def customize_weasel_yaml():
     for sid, name, cols in all_schemes():
         schemes += '  %s:\n    name: "%s"\n    author: "一维输入法"\n    color_format: argb\n' % (sid, name)
         schemes += "".join("    %s: 0x%08X\n" % (k, v) for k, v in cols.items())
-    # 传统色（12 色 × 浅/深，色值来自 zhongguose.com，见 scripts/traditional_colors.py）
+    # 传统色（18 色 × 浅/深，色值来自 zhongguose.com 及公开色表，见 scripts/traditional_colors.py）
     from traditional_colors import all_schemes as trad_schemes
     for sid, name, cols in trad_schemes():
-        schemes += '  %s:\n    name: "%s"\n    author: "一维输入法 · 色值取自中国色 zhongguose.com"\n    color_format: argb\n' % (sid, name)
+        schemes += '  %s:\n    name: "%s"\n    author: "一维输入法 · 色值取自中国色 zhongguose.com 及公开色表"\n    color_format: argb\n' % (sid, name)
         schemes += "".join("    %s: 0x%08X\n" % (k, v) for k, v in cols.items())
     if "preset_color_schemes:" not in text:
         raise SystemExit("weasel.yaml: preset_color_schemes not found")

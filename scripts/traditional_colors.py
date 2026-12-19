@@ -1,4 +1,4 @@
-"""「传统色」候选框配色：12 个中国传统色，每色一套浅色、一套深色，共 24 套（Weasel preset_color_schemes）。
+"""「传统色」候选框配色：18 个中国传统色，每色一套浅色、一套深色，共 36 套（Weasel preset_color_schemes）。
 
 色名与色值来源：中国色 https://zhongguose.com （其 colors.json，2026-12-17 取得，下面 HEX 即其 hex 字段）。
 只取「色名 → 一个主色」，候选框其余颜色（底、文字、边框）由主色按固定规则推出，并在生成时校验对比度：
@@ -11,6 +11,10 @@ TRAD = [
     ("diqing", "靛青", 0x1661AB), ("oune", "藕荷", 0xEDC3AE), ("yaohuang", "姚黄", 0xD0DEAA),
     ("zheshi", "赭石", 0x862617), ("qinghui", "青灰", 0x2B333E), ("tengluozi", "藤萝紫", 0x8076A3),
     ("shilv", "石绿", 0x57C3C2), ("hupohuang", "琥珀黄", 0xFEBA07), ("heyelv", "荷叶绿", 0x1A6840),
+    # 以下 6 色 zhongguose.com 没有，取自公开色表（多处一致）：longtian/ancient-chinese-color（黛蓝、玄青）、
+    # https://www.yanseku.com/data/traditional-colors.csv 与 https://tool.ip138.com/chinacolor/（胭脂、缃色、竹青、松花色）
+    ("yanzhi", "胭脂", 0x9D2933), ("dailan", "黛蓝", 0x425066), ("xiangse", "缃色", 0xF0C239),
+    ("zhuqing", "竹青", 0x789262), ("songhua", "松花", 0xBCE672), ("xuanqing", "玄青", 0x3D3B4F),
 ]
 SOURCE = "https://zhongguose.com"
 WHITE, BLACK = 0xFFFFFF, 0x000000
