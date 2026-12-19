@@ -19,6 +19,8 @@ concurrency:
 env:
   WEASEL_REPO: https://github.com/rime/weasel.git
   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+  # 候选窗稳定性：只从上游 0.18.0 取 WeaselUI 目录（修空候选布局尺寸异常、加载器锁下释放图形资源崩溃），安装器/语言栏迁移等改动暂不带入
+  WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
   VERSION_MAJOR: '0'
   VERSION_MINOR: '1'
   VERSION_PATCH: '0'
@@ -41,6 +43,8 @@ jobs:
           git clone $env:WEASEL_REPO weasel
           cd weasel
           git checkout $env:WEASEL_SHA
+          git fetch origin $env:WEASEL_UI_SHA
+          git checkout $env:WEASEL_UI_SHA -- WeaselUI
           git submodule update --init --recursive
           git fetch --tags
 
