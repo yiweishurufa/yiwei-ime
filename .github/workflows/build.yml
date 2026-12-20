@@ -47,6 +47,9 @@ jobs:
           git checkout $env:WEASEL_UI_SHA -- WeaselUI
           git submodule update --init --recursive
           git fetch --tags
+          # 上游 PR #2003（尚未合并）：修 TSF 选区 range 泄漏、管道连接失败句柄泄漏、服务端在锁外写回复（某个程序不读回复时不再卡住其它程序）、语言栏图标不再共享句柄
+          git apply ..\scripts\weasel_patches\upstream-pr2003-leaks-and-pipe-lock.patch
+          if ($LASTEXITCODE -ne 0) { throw '上游 PR #2003 补丁应用失败，请检查底座版本' }
 
       - name: 改名为一维输入法
         shell: pwsh
