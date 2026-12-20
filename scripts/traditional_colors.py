@@ -1,4 +1,4 @@
-"""「传统色」候选框配色：18 个中国传统色，每色一套浅色、一套深色，共 36 套（Weasel preset_color_schemes）。
+"""「传统色」候选框配色：19 个中国传统色，每色一套浅色、一套深色，共 38 套（Weasel preset_color_schemes）。
 
 色名与色值来源：中国色 https://zhongguose.com （其 colors.json，2026-12-17 取得，下面 HEX 即其 hex 字段）。
 只取「色名 → 一个主色」，候选框其余颜色（底、文字、边框）由主色按固定规则推出，并在生成时校验对比度：
@@ -15,6 +15,9 @@ TRAD = [
     # https://www.yanseku.com/data/traditional-colors.csv 与 https://tool.ip138.com/chinacolor/（胭脂、缃色、竹青、松花色）
     ("yanzhi", "胭脂", 0x9D2933), ("dailan", "黛蓝", 0x425066), ("xiangse", "缃色", 0xF0C239),
     ("zhuqing", "竹青", 0x789262), ("songhua", "松花", 0xBCE672), ("xuanqing", "玄青", 0x3D3B4F),
+    # 天水碧：Chinese Color Atlas https://chinesecoloratlas.com/zh-Hans/color/tian-shui-bi 与
+    # 《中国传统色：故宫里的色彩美学》色表 github.com/kidwords/chinese-traditional-colors，二者同为 #5AA4AE
+    ("tianshuibi", "天水碧", 0x5AA4AE),
 ]
 SOURCE = "https://zhongguose.com"
 WHITE, BLACK = 0xFFFFFF, 0x000000
