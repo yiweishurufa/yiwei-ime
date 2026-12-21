@@ -1,0 +1,392 @@
+From 6e01f99cb24f08e6ce263c0a4156d06b0117ae17 Mon Sep 17 00:00:00 2001
+From: Lack Of Stamina <11324635+Yoctillion@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 12:46:15 +0800
+Subject: [PATCH] feat: don't learn from private and password input fields
+
+Read the focused field's InputScope before a composition starts and set
+the Rime option `private_mode` (rime/librime#1305) for IS_PASSWORD, and for
+IS_PRIVATE unless `respect_private_input: false` in weasel.yaml.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ RimeWithWeasel/RimeWithWeasel.cpp    | 29 ++++++++++
+ WeaselIPC/WeaselClientImpl.cpp       | 10 ++++
+ WeaselIPC/WeaselClientImpl.h         |  1 +
+ WeaselIPCServer/WeaselServerImpl.cpp |  9 +++
+ WeaselIPCServer/WeaselServerImpl.h   |  1 +
+ WeaselTSF/InputScope.cpp             | 82 ++++++++++++++++++++++++++++
+ WeaselTSF/KeyEventSink.cpp           |  2 +
+ WeaselTSF/WeaselTSF.h                |  4 ++
+ WeaselTSF/WeaselTSF.vcxproj          |  1 +
+ WeaselTSF/WeaselTSF.vcxproj.filters  |  3 +
+ include/RimeWithWeasel.h             |  2 +
+ include/WeaselIPC.h                  | 10 ++++
+ output/data/weasel.yaml              |  3 +
+ 13 files changed, 157 insertions(+)
+ create mode 100644 WeaselTSF/InputScope.cpp
+
+diff --git a/RimeWithWeasel/RimeWithWeasel.cpp b/RimeWithWeasel/RimeWithWeasel.cpp
+index 4a104ab32c..0d7eac93e2 100644
+--- a/RimeWithWeasel/RimeWithWeasel.cpp
++++ b/RimeWithWeasel/RimeWithWeasel.cpp
+@@ -33,6 +33,7 @@ RimeWithWeaselHandler::RimeWithWeaselHandler(UI* ui)
+       m_disabled(true),
+       m_current_dark_mode(false),
+       m_global_ascii_mode(false),
++      m_respect_private_input(true),
+       m_show_notifications_time(1200),
+       _UpdateUICallback(NULL) {
+   LOG(INFO) << "constructing RimeWithWeaselHandler";
+@@ -139,6 +140,10 @@ void RimeWithWeaselHandler::Initialize() {
+     Bool global_ascii = false;
+     if (rime_api->config_get_bool(&config, "global_ascii", &global_ascii))
+       m_global_ascii_mode = !!global_ascii;
++    Bool respect_private_input = true;
++    rime_api->config_get_bool(&config, "respect_private_input",
++                              &respect_private_input);
++    m_respect_private_input = !!respect_private_input;
+     if (!rime_api->config_get_int(&config, "show_notifications_time",
+                                   &m_show_notifications_time))
+       m_show_notifications_time = 1200;
+@@ -363,6 +368,25 @@ void RimeWithWeaselHandler::FocusOut(DWORD param, WeaselSessionId ipc_id) {
+     rime_api->cleanup_stale_sessions();
+ }
+ 
++void RimeWithWeaselHandler::SetInputPrivacy(DWORD privacy,
++                                            WeaselSessionId ipc_id) {
++  if (m_disabled)
++    return;
++  auto it = m_session_status_map.find(ipc_id);
++  if (it == m_session_status_map.end())
++    return;
++  RimeSessionId session_id = it->second.session_id;
++  bool private_mode =
++      (privacy & INPUT_PRIVACY_PASSWORD) ||
++      ((privacy & INPUT_PRIVACY_PRIVATE) && m_respect_private_input);
++  // sent at the start of every composition; skip redundant option updates.
++  if (!!rime_api->get_option(session_id, "private_mode") != private_mode) {
++    DLOG(INFO) << "Set private_mode = " << private_mode
++               << ", ipc_id = " << ipc_id;
++    rime_api->set_option(session_id, "private_mode", Bool(private_mode));
++  }
++}
++
+ void RimeWithWeaselHandler::UpdateInputPosition(RECT const& rc,
+                                                 WeaselSessionId ipc_id) {
+   DLOG(INFO) << "Update input position: (" << rc.left << ", " << rc.top
+@@ -393,6 +417,11 @@ void RimeWithWeaselHandler::OnNotify(void* context_object,
+       reinterpret_cast<RimeWithWeaselHandler*>(context_object);
+   if (!self || !message_type || !message_value)
+     return;
++  // private_mode follows the focused input field, not the user; changing it
++  // must not pop up a notification (which would show a stale state label).
++  if (!strcmp(message_type, "option") &&
++      !strcmp(message_value + (message_value[0] == '!'), "private_mode"))
++    return;
+   std::lock_guard<std::mutex> lock(m_notifier_mutex);
+   m_message_type = message_type;
+   m_message_value = message_value;
+diff --git a/WeaselIPC/WeaselClientImpl.cpp b/WeaselIPC/WeaselClientImpl.cpp
+index 26122ad50a..b298c5ef18 100644
+--- a/WeaselIPC/WeaselClientImpl.cpp
++++ b/WeaselIPC/WeaselClientImpl.cpp
+@@ -138,6 +138,12 @@ void ClientImpl::FocusOut() {
+   _SendMessage(WEASEL_IPC_FOCUS_OUT, 0, session_id);
+ }
+ 
++void ClientImpl::SetInputPrivacy(DWORD privacy) {
++  if (!_Active())
++    return;
++  _SendMessage(WEASEL_IPC_SET_INPUT_PRIVACY, privacy, session_id);
++}
++
+ void ClientImpl::TrayCommand(UINT menuId) {
+   _SendMessage(WEASEL_IPC_TRAY_COMMAND, menuId, session_id);
+ }
+@@ -256,6 +262,10 @@ void Client::FocusOut() {
+   m_pImpl->FocusOut();
+ }
+ 
++void Client::SetInputPrivacy(DWORD privacy) {
++  m_pImpl->SetInputPrivacy(privacy);
++}
++
+ void Client::StartSession() {
+   m_pImpl->StartSession();
+ }
+diff --git a/WeaselIPC/WeaselClientImpl.h b/WeaselIPC/WeaselClientImpl.h
+index 7602792869..361e410844 100644
+--- a/WeaselIPC/WeaselClientImpl.h
++++ b/WeaselIPC/WeaselClientImpl.h
+@@ -26,6 +26,7 @@ class ClientImpl {
+   void UpdateInputPosition(RECT const& rc);
+   void FocusIn();
+   void FocusOut();
++  void SetInputPrivacy(DWORD privacy);
+   void TrayCommand(UINT menuId);
+   bool GetResponseData(ResponseHandler const& handler);
+ 
+diff --git a/WeaselIPCServer/WeaselServerImpl.cpp b/WeaselIPCServer/WeaselServerImpl.cpp
+index 6feae2181e..2b996acf1c 100644
+--- a/WeaselIPCServer/WeaselServerImpl.cpp
++++ b/WeaselIPCServer/WeaselServerImpl.cpp
+@@ -266,6 +266,14 @@ DWORD ServerImpl::OnFocusOut(WEASEL_IPC_COMMAND uMsg,
+   return 0;
+ }
+ 
++DWORD ServerImpl::OnSetInputPrivacy(WEASEL_IPC_COMMAND uMsg,
++                                    DWORD wParam,
++                                    DWORD lParam) {
++  if (m_pRequestHandler)
++    m_pRequestHandler->SetInputPrivacy(wParam, lParam);
++  return 0;
++}
++
+ DWORD ServerImpl::OnUpdateInputPosition(WEASEL_IPC_COMMAND uMsg,
+                                         DWORD wParam,
+                                         DWORD lParam) {
+@@ -402,6 +410,7 @@ void ServerImpl::HandlePipeMessage(PipeMessage pipe_msg, _Resp resp) {
+   PIPE_MSG_HANDLE(WEASEL_IPC_SHUTDOWN_SERVER, OnShutdownServer)
+   PIPE_MSG_HANDLE(WEASEL_IPC_FOCUS_IN, OnFocusIn)
+   PIPE_MSG_HANDLE(WEASEL_IPC_FOCUS_OUT, OnFocusOut)
++  PIPE_MSG_HANDLE(WEASEL_IPC_SET_INPUT_PRIVACY, OnSetInputPrivacy)
+   PIPE_MSG_HANDLE(WEASEL_IPC_UPDATE_INPUT_POS, OnUpdateInputPosition)
+   PIPE_MSG_HANDLE(WEASEL_IPC_START_MAINTENANCE, OnStartMaintenance)
+   PIPE_MSG_HANDLE(WEASEL_IPC_END_MAINTENANCE, OnEndMaintenance)
+diff --git a/WeaselIPCServer/WeaselServerImpl.h b/WeaselIPCServer/WeaselServerImpl.h
+index e826d066dc..6439716f79 100644
+--- a/WeaselIPCServer/WeaselServerImpl.h
++++ b/WeaselIPCServer/WeaselServerImpl.h
+@@ -59,6 +59,7 @@ class ServerImpl : public CWindowImpl<ServerImpl, CWindow, ServerWinTraits>
+   DWORD OnShutdownServer(WEASEL_IPC_COMMAND uMsg, DWORD wParam, DWORD lParam);
+   DWORD OnFocusIn(WEASEL_IPC_COMMAND uMsg, DWORD wParam, DWORD lParam);
+   DWORD OnFocusOut(WEASEL_IPC_COMMAND uMsg, DWORD wParam, DWORD lParam);
++  DWORD OnSetInputPrivacy(WEASEL_IPC_COMMAND uMsg, DWORD wParam, DWORD lParam);
+   DWORD OnUpdateInputPosition(WEASEL_IPC_COMMAND uMsg,
+                               DWORD wParam,
+                               DWORD lParam);
+diff --git a/WeaselTSF/InputScope.cpp b/WeaselTSF/InputScope.cpp
+new file mode 100644
+index 0000000000..079baaef05
+--- /dev/null
++++ b/WeaselTSF/InputScope.cpp
+@@ -0,0 +1,82 @@
++#include "stdafx.h"
++#include "EditSession.h"
++#include "WeaselTSF.h"
++// InputScope.h only declares GUID_PROP_INPUTSCOPE; no import library defines
++// it. Included last so that initguid.h affects no other header.
++#include <initguid.h>
++#include <InputScope.h>
++
++namespace {
++
++DWORD ReadInputPrivacy(ITfContext* pContext, TfEditCookie ec) {
++  com_ptr<ITfReadOnlyProperty> pProperty;
++  if (FAILED(pContext->GetAppProperty(GUID_PROP_INPUTSCOPE, &pProperty)) ||
++      !pProperty)
++    return 0;
++
++  com_ptr<ITfRange> pRange;
++  TF_SELECTION sel;
++  ULONG fetched = 0;
++  if (SUCCEEDED(pContext->GetSelection(ec, TF_DEFAULT_SELECTION, 1, &sel,
++                                       &fetched)) &&
++      fetched == 1) {
++    pRange.Attach(sel.range);
++  } else if (FAILED(pContext->GetStart(ec, &pRange))) {
++    return 0;
++  }
++
++  DWORD privacy = 0;
++  VARIANT var;
++  VariantInit(&var);
++  if (SUCCEEDED(pProperty->GetValue(ec, pRange, &var)) &&
++      var.vt == VT_UNKNOWN && var.punkVal) {
++    com_ptr<ITfInputScope> pInputScope;
++    if (SUCCEEDED(var.punkVal->QueryInterface(IID_PPV_ARGS(&pInputScope)))) {
++      InputScope* scopes = nullptr;
++      UINT count = 0;
++      if (SUCCEEDED(pInputScope->GetInputScopes(&scopes, &count)) && scopes) {
++        for (UINT i = 0; i < count; ++i) {
++          if (scopes[i] == IS_PRIVATE)
++            privacy |= weasel::INPUT_PRIVACY_PRIVATE;
++          else if (scopes[i] == IS_PASSWORD)
++            privacy |= weasel::INPUT_PRIVACY_PASSWORD;
++        }
++        CoTaskMemFree(scopes);
++      }
++    }
++  }
++  VariantClear(&var);
++  return privacy;
++}
++
++}  // namespace
++
++class CInputPrivacyEditSession : public CEditSession {
++ public:
++  CInputPrivacyEditSession(com_ptr<WeaselTSF> pTextService,
++                           com_ptr<ITfContext> pContext)
++      : CEditSession(pTextService, pContext) {}
++
++  STDMETHODIMP DoEditSession(TfEditCookie ec) {
++    _pTextService->_SetInputPrivacy(ReadInputPrivacy(_pContext, ec));
++    return S_OK;
++  }
++};
++
++void WeaselTSF::_UpdateInputPrivacy(com_ptr<ITfContext> pContext) {
++  // Learning happens on commit, so the field's privacy only needs to be known
++  // before a composition starts. It is read again for every composition:
++  // Chromium serves all plain text fields of a process, private or not,
++  // through one TSF document, so a document focus change cannot be relied on.
++  if (!pContext || _status.composing || _status.ascii_mode)
++    return;
++  com_ptr<CInputPrivacyEditSession> pEditSession;
++  pEditSession.Attach(new CInputPrivacyEditSession(this, pContext));
++  HRESULT hr;
++  pContext->RequestEditSession(_tfClientId, pEditSession,
++                               TF_ES_ASYNCDONTCARE | TF_ES_READ, &hr);
++}
++
++void WeaselTSF::_SetInputPrivacy(DWORD privacy) {
++  m_client.SetInputPrivacy(privacy);
++}
+diff --git a/WeaselTSF/KeyEventSink.cpp b/WeaselTSF/KeyEventSink.cpp
+index 6a18c13f09..ad216a9171 100644
+--- a/WeaselTSF/KeyEventSink.cpp
++++ b/WeaselTSF/KeyEventSink.cpp
+@@ -92,6 +92,7 @@ STDMETHODIMP WeaselTSF::OnTestKeyDown(ITfContext* pContext,
+     *pfEaten = TRUE;
+     return S_OK;
+   }
++  _UpdateInputPrivacy(pContext);
+   _ProcessKeyEvent(wParam, lParam, pfEaten);
+   _UpdateComposition(pContext);
+   if (*pfEaten)
+@@ -108,6 +109,7 @@ STDMETHODIMP WeaselTSF::OnKeyDown(ITfContext* pContext,
+     _fTestKeyDownPending = FALSE;
+     *pfEaten = TRUE;
+   } else {
++    _UpdateInputPrivacy(pContext);
+     _ProcessKeyEvent(wParam, lParam, pfEaten);
+     _UpdateComposition(pContext);
+   }
+diff --git a/WeaselTSF/WeaselTSF.h b/WeaselTSF/WeaselTSF.h
+index 69cb578a13..49dacc35fe 100644
+--- a/WeaselTSF/WeaselTSF.h
++++ b/WeaselTSF/WeaselTSF.h
+@@ -135,6 +135,10 @@ class WeaselTSF : public ITfTextInputProcessorEx,
+   /* IPC */
+   bool _EnsureServerConnected();
+ 
++  /* Input scope */
++  void _UpdateInputPrivacy(com_ptr<ITfContext> pContext);
++  void _SetInputPrivacy(DWORD privacy);
++
+   /* UI */
+   void _UpdateUI(const weasel::Context& ctx, const weasel::Status& status);
+   void _StartUI();
+diff --git a/WeaselTSF/WeaselTSF.vcxproj b/WeaselTSF/WeaselTSF.vcxproj
+index 3ed804531a..1107932c4d 100644
+--- a/WeaselTSF/WeaselTSF.vcxproj
++++ b/WeaselTSF/WeaselTSF.vcxproj
+@@ -459,6 +459,7 @@
+     <ClCompile Include="EditSession.cpp" />
+     <ClCompile Include="EnumDisplayAttributeInfo.cpp" />
+     <ClCompile Include="Globals.cpp" />
++    <ClCompile Include="InputScope.cpp" />
+     <ClCompile Include="KeyEvent.cpp" />
+     <ClCompile Include="KeyEventSink.cpp" />
+     <ClCompile Include="LanguageBar.cpp" />
+diff --git a/WeaselTSF/WeaselTSF.vcxproj.filters b/WeaselTSF/WeaselTSF.vcxproj.filters
+index 14c6cc41f0..3c83276fcd 100644
+--- a/WeaselTSF/WeaselTSF.vcxproj.filters
++++ b/WeaselTSF/WeaselTSF.vcxproj.filters
+@@ -45,6 +45,9 @@
+     <ClCompile Include="TextEditSink.cpp">
+       <Filter>Source Files</Filter>
+     </ClCompile>
++    <ClCompile Include="InputScope.cpp">
++      <Filter>Source Files</Filter>
++    </ClCompile>
+     <ClCompile Include="KeyEvent.cpp">
+       <Filter>Source Files</Filter>
+     </ClCompile>
+diff --git a/include/RimeWithWeasel.h b/include/RimeWithWeasel.h
+index ebdf232ccf..2cff323831 100644
+--- a/include/RimeWithWeasel.h
++++ b/include/RimeWithWeasel.h
+@@ -61,6 +61,7 @@ class RimeWithWeaselHandler : public weasel::RequestHandler {
+   virtual bool ChangePage(bool backward, WeaselSessionId ipc_id, EatLine eat);
+   virtual void FocusIn(DWORD param, WeaselSessionId ipc_id);
+   virtual void FocusOut(DWORD param, WeaselSessionId ipc_id);
++  virtual void SetInputPrivacy(DWORD privacy, WeaselSessionId ipc_id);
+   virtual void UpdateInputPosition(RECT const& rc, WeaselSessionId ipc_id);
+   virtual void StartMaintenance();
+   virtual void EndMaintenance();
+@@ -124,6 +125,7 @@ class RimeWithWeaselHandler : public weasel::RequestHandler {
+   SessionStatusMap m_session_status_map;
+   bool m_current_dark_mode;
+   bool m_global_ascii_mode;
++  bool m_respect_private_input;
+   int m_show_notifications_time;
+   DWORD m_pid;
+ };
+diff --git a/include/WeaselIPC.h b/include/WeaselIPC.h
+index 27bfd63687..6e3692eff5 100644
+--- a/include/WeaselIPC.h
++++ b/include/WeaselIPC.h
+@@ -32,6 +32,7 @@ enum WEASEL_IPC_COMMAND {
+   WEASEL_IPC_SELECT_CANDIDATE_ON_CURRENT_PAGE,
+   WEASEL_IPC_HIGHLIGHT_CANDIDATE_ON_CURRENT_PAGE,
+   WEASEL_IPC_CHANGE_PAGE,
++  WEASEL_IPC_SET_INPUT_PRIVACY,
+   WEASEL_IPC_LAST_COMMAND
+ };
+ 
+@@ -40,6 +41,12 @@ enum WEASEL_IPC_COMMAND {
+ #define WM_WEASEL_SERVICE_NOTIFY (WEASEL_IPC_LAST_COMMAND + 200)
+ 
+ namespace weasel {
++// What the focused input field asks of the IME, as read from its InputScope.
++enum InputPrivacy {
++  INPUT_PRIVACY_PRIVATE = 1,   // IS_PRIVATE, e.g. private browsing windows
++  INPUT_PRIVACY_PASSWORD = 2,  // IS_PASSWORD
++};
++
+ struct PipeMessage {
+   WEASEL_IPC_COMMAND Msg;
+   DWORD wParam;
+@@ -80,6 +87,7 @@ struct RequestHandler {
+   }
+   virtual void FocusIn(DWORD param, DWORD session_id) {}
+   virtual void FocusOut(DWORD param, DWORD session_id) {}
++  virtual void SetInputPrivacy(DWORD privacy, DWORD session_id) {}
+   virtual void UpdateInputPosition(RECT const& rc, DWORD session_id) {}
+   virtual void StartMaintenance() {}
+   virtual void EndMaintenance() {}
+@@ -142,6 +150,8 @@ class Client {
+   void FocusIn();
+   // 输入窗口失去焦点
+   void FocusOut();
++  // 告知当前输入框的隐私要求（InputPrivacy 位组合）
++  void SetInputPrivacy(DWORD privacy);
+   // 托盤菜單
+   void TrayCommand(UINT menuId);
+   // 读取server返回的数据
+diff --git a/output/data/weasel.yaml b/output/data/weasel.yaml
+index 2e2fa5d8d8..0e208c98d1 100644
+--- a/output/data/weasel.yaml
++++ b/output/data/weasel.yaml
+@@ -14,6 +14,9 @@ show_notifications: true
+ show_notifications_time: 1200
+ # use global ascii status
+ global_ascii: false
++# don't learn from input fields marked private, e.g. private browsing windows
++# (password fields are never learned from)
++respect_private_input: true
+ 
+ style:
+   antialias_mode: default

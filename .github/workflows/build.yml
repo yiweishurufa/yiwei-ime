@@ -53,6 +53,9 @@ jobs:
           # 上游 PR #2008（尚未合并）：切到英文后候选 UI 不再残留（读屏软件不再念旧候选）
           git apply ..\scripts\weasel_patches\upstream-pr2008-end-stale-candidate-ui.patch
           if ($LASTEXITCODE -ne 0) { throw '上游 PR #2008 补丁应用失败，请检查底座版本' }
+          # 上游 PR #2000（尚未合并）：密码框恒不学词、私密窗口默认不学词（weasel.yaml respect_private_input 可关）；需 librime 带 private_mode 才生效，旧版忽略该选项、不影响使用
+          git apply ..\scripts\weasel_patches\upstream-pr2000-private-input-no-learn.patch
+          if ($LASTEXITCODE -ne 0) { throw '上游 PR #2000 补丁应用失败，请检查底座版本' }
 
       - name: 改名为一维输入法
         shell: pwsh
