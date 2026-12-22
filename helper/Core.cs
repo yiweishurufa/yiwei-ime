@@ -750,6 +750,7 @@ namespace Yiwei
                 foreach (var d in new[] { false, true })
                     P("preset_color_schemes/" + Brand.SchemeId(b.Id, d), Brand.WeaselScheme(b, d));
             P("global_ascii", B(s.GlobalAscii));
+            P("respect_private_input", B(s.PrivateNoLearn)); // 上游 PR #2000：私密输入框不学词，随设置「私密窗口不学词」开关
             AppModes.WritePatches(s, P); // app_options/<exe>: {ascii_mode, vim_mode}
             var themes = new Dictionary<string, Dictionary<string, string>>(s.ImportedThemes);
             if (s.CustomTheme != null) themes["yiwei_custom"] = s.CustomTheme;
