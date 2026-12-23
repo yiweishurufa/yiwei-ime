@@ -166,16 +166,25 @@ namespace Yiwei
             });
             var cell = K.Btn("导入细胞词库…", () =>
             {
-                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "搜狗细胞词库 (*.scel)|*.scel", Title = "选一个 .scel 细胞词库（只在本机解析）" };
+                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "搜狗细胞词库 (*.scel)|*.scel", Title = "选一个或多个 .scel 细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
-                    var lines = CellDict.Parse(System.IO.File.ReadAllBytes(dlg.FileName));
                     var have = new HashSet<string>(box.Text.Split('\n').Select(l => l.Trim().Split(' ', '\t')[0]));
-                    lines = lines.Where(l => !have.Contains(l.Split(' ')[0])).ToList();
-                    if (lines.Count == 0) { msg.Text = "词库里没有可导入的新词"; return; }
+                    var lines = new List<string>(); var bad = new List<string>();
+                    foreach (var f in dlg.FileNames)
+                    {
+                        try
+                        {
+                            foreach (var l in CellDict.Parse(System.IO.File.ReadAllBytes(f)))
+                                if (have.Add(l.Split(' ')[0])) lines.Add(l);
+                        }
+                        catch (Exception ex) { bad.Add(System.IO.Path.GetFileName(f)); Log.Write("scel import " + f + ": " + ex.Message); }
+                    }
+                    string badTip = bad.Count > 0 ? "（" + bad.Count + " 个文件读不了：" + string.Join("、", bad.Take(3)) + "）" : "";
+                    if (lines.Count == 0) { msg.Text = "词库里没有可导入的新词" + badTip; return; }
                     box.Text = (box.Text.Length > 0 && !box.Text.EndsWith("\n") ? box.Text + "\r\n" : box.Text) + string.Join("\r\n", lines);
-                    msg.Text = "读入 " + lines.Count + " 条，删掉不要的行，再点「保存并生效」";
+                    msg.Text = "读入 " + lines.Count + " 条（" + dlg.FileNames.Length + " 个词库）" + badTip + "，删掉不要的行，再点「保存并生效」";
                 }
                 catch (Exception ex) { msg.Text = "导入失败：" + ex.Message; Log.Write("scel import: " + ex.Message); }
             });
