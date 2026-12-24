@@ -107,6 +107,31 @@ namespace Yiwei
             p.Children.Add(K.Card("在通知区域显示一维图标", "默认不显示：任务栏输入指示器旁的 中/英 图标就是一维的状态图标，左键切中英，右键打开设置、手写、符号、截图识字等全部功能",
                 K.Toggle(S.TrayIcon, v => { S.TrayIcon = v; Save(); Tray.SetVisible(v); }), Ui.SymbolRegular.Apps24));
 
+            var gc = K.Text(GameCompat.CurrentName() == null ? "未找到系统注册信息（装好并添加一维输入法后可用）" : (GameCompat.Enabled ? "已开启：系统里显示为「拼音输入法」" : "未开启"), 13, true);
+            gc.TextWrapping = TextWrapping.Wrap;
+            var gcBtn = K.Btn("开启 / 关闭游戏兼容", () => { }, Ui.ControlAppearance.Secondary);
+            gcBtn.Click += (s, e) =>
+            {
+                var want = !GameCompat.Enabled;
+                if (!Dialogs.Confirm(want
+                    ? "把一维输入法在系统里的显示名改成「拼音输入法」？需要管理员权限。\n\n只改名字，不改程序；之后可随时在这里关闭恢复。更新一维输入法后可能被还原，需要再开一次。"
+                    : "恢复显示名「一维输入法」？需要管理员权限。")) return;
+                gcBtn.IsEnabled = false;
+                System.Threading.Tasks.Task.Run(() => GameCompat.Set(want)).ContinueWith(t =>
+                {
+                    gcBtn.IsEnabled = true;
+                    if (t.Result != null) Dialogs.Error(t.Result);
+                    else { gc.Text = GameCompat.Enabled ? "已开启：系统里显示为「拼音输入法」" : "未开启"; Toast(GameCompat.Enabled ? "游戏兼容已开启，重新打开游戏再试" : "已恢复原名"); }
+                }, System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
+            };
+            var gcBody = new StackPanel();
+            gcBody.Children.Add(gc);
+            gcBtn.Margin = new Thickness(0, 10, 0, 0);
+            gcBody.Children.Add(gcBtn);
+            p.Children.Add(K.Block("游戏兼容（实验，默认关）",
+                "CS2、Dota2 等游戏里只出现左上角的编码、候选列表不显示时可以试试：把系统里的显示名改成「拼音输入法」。方法来自上游小狼毫的一个未合并改动，尚未在游戏里验证；不影响日常使用",
+                gcBody, Ui.SymbolRegular.Keyboard24));
+
             var status = K.Text("正在检查系统里装了哪些键盘…", 13, true);
             status.TextWrapping = TextWrapping.Wrap;
             var btn = K.Btn("只保留一维输入法…", () => { }, Ui.ControlAppearance.Secondary);
@@ -487,7 +512,7 @@ namespace Yiwei
             p.Children.Add(K.Card("长按判定时间", "按住 Alt 多久之后再按数字或空格才算手势（毫秒）",
                 Slider(150, 1000, S.HoldMs, v => { S.HoldMs = (v / 50) * 50; Save(); })));
             p.Children.Add(K.Card("游戏模式", "全屏游戏里自动切英文、Shift 直接交给游戏（不切换中英）、不弹候选框；退出全屏自动恢复。浏览器、播放器和演示文稿全屏不算",
-                K.Toggle(S.GameMode, v => { S.GameMode = v; Save(); }), Ui.SymbolRegular.Games24));
+                K.Toggle(S.GameMode, v => { S.GameMode = v; Save(); }), Ui.SymbolRegular.Keyboard24));
             p.Children.Add(K.Card("在全屏窗口里停用", "独占全屏的游戏和演示总是自动停用；开启后无边框全屏窗口也停用",
                 K.Toggle(S.AltSkipBorderlessFullscreen, v => { S.AltSkipBorderlessFullscreen = v; Save(); }), Ui.SymbolRegular.Window24));
 
