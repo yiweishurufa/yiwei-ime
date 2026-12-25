@@ -166,7 +166,7 @@ namespace Yiwei
             });
             var cell = K.Btn("导入细胞词库…", () =>
             {
-                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "细胞词库 (*.scel;*.qpyd)|*.scel;*.qpyd", Title = "选一个或多个 .scel（搜狗）/.qpyd（QQ 拼音）细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
+                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "细胞词库 (*.scel;*.qpyd;*.bdict)|*.scel;*.qpyd;*.bdict", Title = "选一个或多个 .scel（搜狗）/.qpyd（QQ 拼音）/.bdict（百度）细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
