@@ -166,7 +166,7 @@ namespace Yiwei
             });
             var cell = K.Btn("导入细胞词库…", () =>
             {
-                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "搜狗细胞词库 (*.scel)|*.scel", Title = "选一个或多个 .scel 细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
+                var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "细胞词库 (*.scel;*.qpyd)|*.scel;*.qpyd", Title = "选一个或多个 .scel（搜狗）/.qpyd（QQ 拼音）细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
                 if (dlg.ShowDialog() != true) return;
                 try
                 {
@@ -176,7 +176,7 @@ namespace Yiwei
                     {
                         try
                         {
-                            foreach (var l in CellDict.Parse(System.IO.File.ReadAllBytes(f)))
+                            foreach (var l in CellDict.ParseAny(System.IO.File.ReadAllBytes(f)))
                                 if (have.Add(l.Split(' ')[0])) lines.Add(l);
                         }
                         catch (Exception ex) { bad.Add(System.IO.Path.GetFileName(f)); Log.Write("scel import " + f + ": " + ex.Message); }
