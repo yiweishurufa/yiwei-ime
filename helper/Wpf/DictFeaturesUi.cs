@@ -164,29 +164,41 @@ namespace Yiwei
                 }
                 catch (Exception ex) { msg.Text = "学词失败：" + ex.Message; Log.Write("text learn: " + ex.Message); }
             });
-            var cell = K.Btn("导入细胞词库…", () =>
+            Ui.Button cell = null;
+            cell = K.Btn("导入细胞词库…", async () =>
             {
                 var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "细胞词库 (*.scel;*.qpyd;*.bdict)|*.scel;*.qpyd;*.bdict", Title = "选一个或多个 .scel（搜狗）/.qpyd（QQ 拼音）/.bdict（百度）细胞词库（只在本机解析，可按住 Ctrl 多选）", Multiselect = true };
                 if (dlg.ShowDialog() != true) return;
+                var existing = box.Text;
+                var files = dlg.FileNames;
+                cell.IsEnabled = false; msg.Text = "正在读取词库…（大词库要几秒，窗口不会卡住）";
                 try
                 {
-                    var have = new HashSet<string>(box.Text.Split('\n').Select(l => l.Trim().Split(' ', '\t')[0]));
-                    var lines = new List<string>(); var bad = new List<string>();
-                    foreach (var f in dlg.FileNames)
+                    // 大词库（如 6 万条的 .bdict）在后台线程解析，界面不再卡住
+                    var r = await System.Threading.Tasks.Task.Run(() =>
                     {
-                        try
+                        var have = new HashSet<string>(existing.Split('\n').Select(l => l.Trim().Split(' ', '\t')[0]));
+                        var lines = new List<string>(); var bad = new List<string>();
+                        foreach (var f in files)
                         {
-                            foreach (var l in CellDict.ParseAny(System.IO.File.ReadAllBytes(f)))
-                                if (have.Add(l.Split(' ')[0])) lines.Add(l);
+                            try
+                            {
+                                foreach (var l in CellDict.ParseAny(System.IO.File.ReadAllBytes(f)))
+                                    if (have.Add(l.Split(' ')[0])) lines.Add(l);
+                            }
+                            catch (Exception ex) { bad.Add(System.IO.Path.GetFileName(f)); Log.Write("scel import " + f + ": " + ex.Message); }
                         }
-                        catch (Exception ex) { bad.Add(System.IO.Path.GetFileName(f)); Log.Write("scel import " + f + ": " + ex.Message); }
-                    }
-                    string badTip = bad.Count > 0 ? "（" + bad.Count + " 个文件读不了：" + string.Join("、", bad.Take(3)) + "）" : "";
-                    if (lines.Count == 0) { msg.Text = "词库里没有可导入的新词" + badTip; return; }
-                    box.Text = (box.Text.Length > 0 && !box.Text.EndsWith("\n") ? box.Text + "\r\n" : box.Text) + string.Join("\r\n", lines);
-                    msg.Text = "读入 " + lines.Count + " 条（" + dlg.FileNames.Length + " 个词库）" + badTip + "，删掉不要的行，再点「保存并生效」";
+                        return (lines, bad);
+                    });
+                    var lines2 = r.lines; var bad2 = r.bad;
+                    string badTip = bad2.Count > 0 ? "（" + bad2.Count + " 个文件读不了：" + string.Join("、", bad2.Take(3)) + "）" : "";
+                    if (lines2.Count == 0) { msg.Text = "词库里没有可导入的新词" + badTip; return; }
+                    var cur = box.Text; // 解析期间用户可能又改过，以当前内容为准追加
+                    box.Text = (cur.Length > 0 && !cur.EndsWith("\n") ? cur + "\r\n" : cur) + string.Join("\r\n", lines2);
+                    msg.Text = "读入 " + lines2.Count + " 条（" + files.Length + " 个词库）" + badTip + "，删掉不要的行，再点「保存并生效」";
                 }
                 catch (Exception ex) { msg.Text = "导入失败：" + ex.Message; Log.Write("scel import: " + ex.Message); }
+                finally { cell.IsEnabled = true; }
             });
             var exp = K.Btn("导出 txt…", () =>
             {
