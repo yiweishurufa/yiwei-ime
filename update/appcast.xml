@@ -4,10 +4,10 @@
     <title>一维输入法 更新</title>
     <link>https://github.com/yiweishurufa/yiwei-ime</link>
     <item>
-      <title>一维输入法 0.1.0.199</title>
-      <pubDate>Sat, 26 Dec 2026 02:39:46 +0000</pubDate>
+      <title>一维输入法 0.1.0.200</title>
+      <pubDate>Sat, 26 Dec 2026 11:40:41 +0000</pubDate>
       <sparkle:releaseNotesLink>https://github.com/yiweishurufa/yiwei-ime/releases/tag/nightly</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/yiweishurufa/yiwei-ime/releases/download/nightly/yiwei-ime-0.1.0.199-installer.exe" sparkle:version="0.1.0.199" sparkle:shortVersionString="0.1.0.199" sparkle:os="windows" length="28316607" sha256="3f9683badb9d2e5f9886f3ad4fb3c052192206cbbd5b4d99fdb471e9b3ddcd4f" type="application/octet-stream"/>
+      <enclosure url="https://github.com/yiweishurufa/yiwei-ime/releases/download/nightly/yiwei-ime-0.1.0.200-installer.exe" sparkle:version="0.1.0.200" sparkle:shortVersionString="0.1.0.200" sparkle:os="windows" length="28314961" sha256="0a2e5595555a452492107dec5ce596465cb2bef72f015f49c1ce0d7b6448f972" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
