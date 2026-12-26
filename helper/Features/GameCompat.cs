@@ -30,6 +30,27 @@ namespace Yiwei
 
         public static bool Enabled => CurrentName() == CompatName;
 
+        // 用户想开启的记号：安装/更新重新注册会把显示名还原，设置页靠它提示「需再开一次」。
+        static string WishFile => System.IO.Path.Combine(Paths.UserDir, "yiwei", "game_compat_wanted");
+        public static bool Wanted { get { try { return System.IO.File.Exists(WishFile); } catch { return false; } } }
+        static void SetWanted(bool on)
+        {
+            try
+            {
+                if (on) { System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(WishFile)); System.IO.File.WriteAllText(WishFile, "1"); }
+                else if (System.IO.File.Exists(WishFile)) System.IO.File.Delete(WishFile);
+            }
+            catch { }
+        }
+
+        /// <summary>状态文字，设置页用。</summary>
+        public static string StatusText()
+        {
+            if (CurrentName() == null) return "未找到系统注册信息（装好并添加一维输入法后可用）";
+            if (Enabled) return "已开启：系统里显示为「拼音输入法」";
+            return Wanted ? "之前开启过，但更新/重装后显示名被还原了：再点一次下面的按钮即可恢复（需管理员权限）" : "未开启";
+        }
+
         /// <summary>弹 UAC 后改显示名；成功返回 null，否则返回错误说明。</summary>
         public static string Set(bool enable)
         {
@@ -54,7 +75,9 @@ namespace Yiwei
             }
             catch (System.ComponentModel.Win32Exception) { return "已取消（没有允许管理员权限）。"; }
             catch (Exception ex) { return "修改失败：" + ex.Message; }
-            return (CurrentName() == CompatName) == enable ? null : "修改没有生效，请重试。";
+            if ((CurrentName() == CompatName) != enable) return "修改没有生效，请重试。";
+            SetWanted(enable);
+            return null;
         }
     }
 }

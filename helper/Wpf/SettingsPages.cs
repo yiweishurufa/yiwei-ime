@@ -107,12 +107,12 @@ namespace Yiwei
             p.Children.Add(K.Card("在通知区域显示一维图标", "默认不显示：任务栏输入指示器旁的 中/英 图标就是一维的状态图标，左键切中英，右键打开设置、手写、符号、截图识字等全部功能",
                 K.Toggle(S.TrayIcon, v => { S.TrayIcon = v; Save(); Tray.SetVisible(v); }), Ui.SymbolRegular.Apps24));
 
-            var gc = K.Text(GameCompat.CurrentName() == null ? "未找到系统注册信息（装好并添加一维输入法后可用）" : (GameCompat.Enabled ? "已开启：系统里显示为「拼音输入法」" : "未开启"), 13, true);
+            var gc = K.Text(GameCompat.StatusText(), 13, true);
             gc.TextWrapping = TextWrapping.Wrap;
             var gcBtn = K.Btn("开启 / 关闭游戏兼容", () => { }, Ui.ControlAppearance.Secondary);
             gcBtn.Click += (s, e) =>
             {
-                var want = !GameCompat.Enabled;
+                var want = !GameCompat.Enabled;  // 被还原后点一次即重新开启
                 if (!Dialogs.Confirm(want
                     ? "把一维输入法在系统里的显示名改成「拼音输入法」？需要管理员权限。\n\n只改名字，不改程序；之后可随时在这里关闭恢复。更新一维输入法后可能被还原，需要再开一次。"
                     : "恢复显示名「一维输入法」？需要管理员权限。")) return;
@@ -121,7 +121,7 @@ namespace Yiwei
                 {
                     gcBtn.IsEnabled = true;
                     if (t.Result != null) Dialogs.Error(t.Result);
-                    else { gc.Text = GameCompat.Enabled ? "已开启：系统里显示为「拼音输入法」" : "未开启"; Toast(GameCompat.Enabled ? "游戏兼容已开启，重新打开游戏再试" : "已恢复原名"); }
+                    else { gc.Text = GameCompat.StatusText(); Toast(GameCompat.Enabled ? "游戏兼容已开启，重新打开游戏再试" : "已恢复原名"); }
                 }, System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
             };
             var gcBody = new StackPanel();
