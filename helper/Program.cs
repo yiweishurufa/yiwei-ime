@@ -38,6 +38,13 @@ namespace Yiwei
         static void Main(string[] args)
         {
             var command = string.Join(" ", args).Trim();
+            // 开发自检：--celldict-count <文件> 输出细胞词库（.scel/.qpyd/.bdict）解析出的条数与前 3 条，不启动助手。
+            if (args.Length == 2 && args[0] == "--celldict-count")
+            {
+                var items = CellDict.ParseAny(File.ReadAllBytes(args[1]));
+                Console.WriteLine(items.Count + " " + string.Join("|", items.Take(3)));
+                return;
+            }
             if (command.StartsWith("/")) Log.Write("start: " + command + " il=" + ProcessTrust.Describe());
             Mutex mutex;
             bool first;
