@@ -1019,3 +1019,22 @@ def listnum_continue(r):
         assert r.commit() == "", "补完的新行再回车不重复补"
     finally:
         yiwei_file(r, "listnum.enabled", None)
+
+
+@case
+def trad_colors_contrast(r):
+    """传统色皮肤：生成器产出的每套配色（19 色×浅深）id 不重复、名字以「传统色·」开头、候选文字对底色 ≥4.5:1、高亮清楚可辨；文字类颜色须不透明（底和阴影可半透明）。"""
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "traditional_colors.py")
+    spec = importlib.util.spec_from_file_location("traditional_colors", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    items = list(m.all_schemes())  # 生成时内部已 assert 对比度
+    assert len(items) == len(m.TRAD) * 2 >= 38, "传统色套数不对：%d" % len(items)
+    assert len({i[0] for i in items}) == len(items), "传统色 id 有重复"
+    assert len({i[1] for i in items}) == len(items), "传统色名字有重复"
+    for sid, name, c in items:
+        assert name.startswith("传统色·"), name
+        for k, v in c.items():
+            if k.endswith("text_color"):
+                assert (v >> 24) == 0xFF, "%s.%s 文字色应不透明：%X" % (sid, k, v)
