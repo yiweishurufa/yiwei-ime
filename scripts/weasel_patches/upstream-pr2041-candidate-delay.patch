@@ -1,0 +1,400 @@
+diff --git a/RimeWithWeasel/RimeWithWeasel.cpp b/RimeWithWeasel/RimeWithWeasel.cpp
+index 0d7eac9..4b902ec 100644
+--- a/RimeWithWeasel/RimeWithWeasel.cpp
++++ b/RimeWithWeasel/RimeWithWeasel.cpp
+@@ -101,7 +101,15 @@ void RimeWithWeaselHandler::_Setup() {
+   rime_api->set_notification_handler(&RimeWithWeaselHandler::OnNotify, this);
+ }
+ 
++static int CandidateDelay(RimeConfig* config, int fallback = 0) {
++  int delay = 0;
++  if (!rime_api->config_get_int(config, "style/candidate_delay", &delay))
++    return fallback;
++  return delay > 0 ? delay : 0;
++}
++
+ void RimeWithWeaselHandler::Initialize() {
++  m_base_candidate_delay = 0;
+   m_disabled = _IsDeployerRunning();
+   if (m_disabled) {
+     return;
+@@ -121,6 +129,7 @@ void RimeWithWeaselHandler::Initialize() {
+   if (rime_api->config_open("weasel", &config)) {
+     if (m_ui) {
+       _UpdateUIStyle(&config, m_ui, true);
++      m_base_candidate_delay = CandidateDelay(&config);
+       _UpdateShowNotifications(&config, true);
+       m_current_dark_mode = IsUserDarkMode();
+       if (m_current_dark_mode) {
+@@ -239,6 +248,7 @@ void RimeWithWeaselHandler::UpdateColorTheme(BOOL darkMode) {
+   if (rime_api->config_open("weasel", &config)) {
+     if (m_ui) {
+       _UpdateUIStyle(&config, m_ui, true);
++      m_base_candidate_delay = CandidateDelay(&config);
+       m_current_dark_mode = darkMode;
+       if (darkMode) {
+         const int BUF_SIZE = 255;
+@@ -278,6 +288,12 @@ BOOL RimeWithWeaselHandler::ProcessKeyEvent(KeyEvent keyEvent,
+   RimeSessionId session_id = to_session_id(ipc_id);
+   Bool handled = rime_api->process_key(session_id, keyEvent.keycode,
+                                        expand_ibus_modifier(keyEvent.mask));
++  // Preview text can stay identical across keystrokes. Ignore key releases.
++  if (handled && !(keyEvent.mask & ibus::Modifier::RELEASE_MASK)) {
++    auto& session = get_session_status(ipc_id);
++    if (session.candidate_delay)
++      ++session.input_serial;
++  }
+   // vim_mode when keydown only
+   if (!handled && !(keyEvent.mask & ibus::Modifier::RELEASE_MASK)) {
+     bool isVimBackInCommandMode =
+@@ -601,6 +617,8 @@ void RimeWithWeaselHandler::_LoadSchemaSpecificSettings(
+   _UpdateUIStyle(&config, m_ui, false);
+   SessionStatus& session_status = get_session_status(ipc_id);
+   session_status.style = m_ui->style();
++  session_status.candidate_delay =
++      CandidateDelay(&config, m_base_candidate_delay);
+   UIStyle& style = session_status.style;
+   // load schema color style config
+   const int BUF_SIZE = 255;
+@@ -811,6 +829,14 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+         .append(L"status.schema_id=")
+         .append(status.schema_id ? u8tow(status.schema_id) : std::wstring())
+         .append(L"\n");
++    // Optional fields keep the serialized UIStyle compatible with older DLLs.
++    if (is_composing && session_status.candidate_delay > 0) {
++      body.append(L"status.candidate_delay=")
++          .append(std::to_wstring(session_status.candidate_delay))
++          .append(L"\nstatus.input_serial=")
++          .append(std::to_wstring(session_status.input_serial))
++          .append(L"\n");
++    }
+     if (m_global_ascii_mode &&
+         (session_status.status.is_ascii_mode != status.is_ascii_mode)) {
+       for (auto& pair : m_session_status_map) {
+diff --git a/WeaselIPC/ContextUpdater.cpp b/WeaselIPC/ContextUpdater.cpp
+index 5a48bc5..4065e74 100644
+--- a/WeaselIPC/ContextUpdater.cpp
++++ b/WeaselIPC/ContextUpdater.cpp
+@@ -4,6 +4,9 @@
+ 
+ #include "Deserializer.h"
+ #include "ContextUpdater.h"
++#include <cerrno>
++#include <climits>
++#include <cwchar>
+ 
+ using namespace weasel;
+ 
+@@ -90,7 +93,13 @@ Deserializer::Ptr StatusUpdater::Create(ResponseParser* pTarget) {
+   return Deserializer::Ptr(new StatusUpdater(pTarget));
+ }
+ 
+-StatusUpdater::StatusUpdater(ResponseParser* pTarget) : Deserializer(pTarget) {}
++StatusUpdater::StatusUpdater(ResponseParser* pTarget) : Deserializer(pTarget) {
++  // An older server or a schema without a delay omits both fields.
++  if (pTarget->p_status) {
++    pTarget->p_status->candidate_delay = 0;
++    pTarget->p_status->input_serial = 0;
++  }
++}
+ 
+ StatusUpdater::~StatusUpdater() {}
+ 
+@@ -106,6 +115,21 @@ void StatusUpdater::Store(Deserializer::KeyType const& k,
+     return;
+   }
+ 
++  if (k[1] == L"candidate_delay" || k[1] == L"input_serial") {
++    if (value.empty() || value.front() < L'0' || value.front() > L'9')
++      return;
++    wchar_t* end = nullptr;
++    errno = 0;
++    const auto n = std::wcstoul(value.c_str(), &end, 10);
++    if (errno == ERANGE || end != value.data() + value.size())
++      return;
++    if (k[1] == L"candidate_delay")
++      m_pTarget->p_status->candidate_delay = n <= INT_MAX ? n : 0;
++    else
++      m_pTarget->p_status->input_serial = n;
++    return;
++  }
++
+   if (k[1] == L"ascii_mode") {
+     m_pTarget->p_status->ascii_mode = bool_value;
+     return;
+diff --git a/WeaselTSF/EditSession.cpp b/WeaselTSF/EditSession.cpp
+index 4e31c70..0225abb 100644
+--- a/WeaselTSF/EditSession.cpp
++++ b/WeaselTSF/EditSession.cpp
+@@ -11,8 +11,24 @@ STDMETHODIMP WeaselTSF::DoEditSession(TfEditCookie ec) {
+   weasel::ResponseParser parser(&commit, context.get(), &_status, &config,
+                                 &_cand->style());
+ 
++  const auto previous_delay = _status.candidate_delay;
++  const auto previous_serial = _status.input_serial;
+   bool ok = m_client.GetResponseData(std::ref(parser));
+ 
++  // Auto-commit can reuse the window for the next composition. Stop the old
++  // timer before waiting for TSF to supply the replacement caret position.
++  if (ok && (previous_delay || _status.candidate_delay)) {
++    if (!_status.composing) {
++      _hasPendingUI = false;
++      _pendingUIContext.reset();
++    }
++    BOOL visible = FALSE;
++    _cand->IsShown(&visible);
++    if (!commit.empty() || !_status.composing ||
++        (!visible && previous_serial != _status.input_serial))
++      _HideUI();
++  }
++
+   _UpdateLanguageBar(_status);
+ 
+   bool compositionEnded = false;
+diff --git a/WeaselUI/WeaselPanel.cpp b/WeaselUI/WeaselPanel.cpp
+index 2acb471..2be7282 100644
+--- a/WeaselUI/WeaselPanel.cpp
++++ b/WeaselUI/WeaselPanel.cpp
+@@ -117,6 +117,7 @@ HWND WeaselPanel::hwnd() const {
+ void WeaselPanel::_ClearTimers() {
+   if (!m_hWnd)
+     return;
++  _CancelCandidateTimer();
+   if (m_clickTimer) {
+     ::KillTimer(m_hWnd, AUTOREV_TIMER);
+     m_clickTimer = 0;
+@@ -130,7 +131,8 @@ void WeaselPanel::_ClearTimers() {
+ void WeaselPanel::ShowWithTimeout(size_t millisec) {
+   if (!m_hWnd)
+     return;
+-  ShowWindow(SW_SHOWNA);
++  _CancelCandidateTimer();
++  _ShowNow(SW_SHOWNA);
+   // cancel existing auto-hide timer if any
+   if (m_autoHideTimer) {
+     ::KillTimer(m_hWnd, m_autoHideTimer);
+@@ -144,7 +146,44 @@ bool WeaselPanel::IsCountingDown() const {
+   return m_autoHideTimer != 0;
+ }
+ 
++void WeaselPanel::_CancelCandidateTimer() {
++  if (m_candidateDeadline) {
++    ::KillTimer(m_hWnd, CANDIDATE_TIMER);
++    m_candidateDeadline = 0;
++  }
++}
++
++bool WeaselPanel::_DelayCandidates() const {
++  return !m_in_server && !m_preview_mode && m_status.candidate_delay &&
++         m_status.composing && !m_status.disabled && !m_status.ascii_mode &&
++         m_status.schema_id != L".default" && m_ctx.aux.str.empty();
++}
++
+ void WeaselPanel::ShowWindow(int nCmdShow) {
++  if (!m_hWnd)
++    return;
++  if (nCmdShow != SW_HIDE && _DelayCandidates()) {
++    // Blind mode takes precedence. Never make an empty inline panel visible.
++    if (m_style.margin_x < 0 || m_style.margin_y < 0 ||
++        (m_style.inline_preedit && m_ctx.cinfo.candies.empty())) {
++      nCmdShow = SW_HIDE;
++    } else if (!::IsWindowVisible(m_hWnd)) {
++      if (m_candidateDeadline && m_pendingSerial == m_status.input_serial &&
++          m_pendingDelay == m_status.candidate_delay)
++        return;
++      m_pendingSerial = m_status.input_serial;
++      m_pendingDelay = m_status.candidate_delay;
++      m_candidateDeadline = ::GetTickCount64() + m_pendingDelay;
++      if (::SetTimer(m_hWnd, CANDIDATE_TIMER, m_pendingDelay, nullptr))
++        return;
++      // Fall through to immediate display if Windows cannot create a timer.
++    }
++  }
++  _CancelCandidateTimer();
++  _ShowNow(nCmdShow);
++}
++
++void WeaselPanel::_ShowNow(int nCmdShow) {
+   ::ShowWindow(m_hWnd, nCmdShow);
+   if (m_pD2D) {
+     if (nCmdShow != SW_HIDE) {
+@@ -217,7 +256,7 @@ void WeaselPanel::MoveTo(RECT rc) {
+       Refresh();
+       return;
+     }
+-    if (m_istorepos != m_istorepos_buf || !m_ctx.aux.empty() ||
++    if (m_istorepos != m_istorepos_buf || !m_ctx.aux.str.empty() ||
+         m_layout->ShouldDisplayStatusIcon()) {
+       RedrawWindow();
+     }
+@@ -268,7 +307,7 @@ void WeaselPanel::_CreateLayout() {
+ 
+ void WeaselPanel::_UpdateHideCandidates() {
+   bool should_show_icon =
+-      (m_status.ascii_mode || !m_status.composing || !m_ctx.aux.empty());
++      (m_status.ascii_mode || !m_status.composing || !m_ctx.aux.str.empty());
+   m_candidateCount = MIN((int)m_ctx.cinfo.candies.size(), MAX_CANDIDATES_COUNT);
+   // When candidate list vanishes, release sticky top/bottom placement state.
+   if (m_lastCandidateCount > 0 && m_candidateCount == 0) {
+@@ -280,7 +319,7 @@ void WeaselPanel::_UpdateHideCandidates() {
+   // icon status; 2)only icon(ascii mode switching)
+   bool show_tips =
+       m_in_server &&
+-      ((!m_ctx.aux.empty() && m_ctx.cinfo.empty() && m_ctx.preedit.empty()) ||
++      ((!m_ctx.aux.str.empty() && m_ctx.cinfo.empty() && m_ctx.preedit.empty()) ||
+        (m_ctx.empty() && should_show_icon));
+   // show schema menu status: schema_id == L".default"
+   bool show_schema_menu = m_status.schema_id == L".default";
+@@ -437,7 +476,7 @@ void WeaselPanel::DoPaint() {
+   if (!hide_candidates) {
+     const bool should_draw_background =
+         ((!m_ctx.empty() && !m_style.inline_preedit) ||
+-         (m_style.inline_preedit && (m_candidateCount || !m_ctx.aux.empty())));
++         (m_style.inline_preedit && (m_candidateCount || !m_ctx.aux.str.empty())));
+     if (should_draw_background) {
+       CRect& rc = m_layout->GetContentRect();
+       IsToRoundStruct roundInfo;
+@@ -452,7 +491,7 @@ void WeaselPanel::DoPaint() {
+     if (!m_layout->IsInlinePreedit() && !m_ctx.preedit.empty()) {
+       _DrawPreedit(m_ctx.preedit, true);
+     }
+-    if (!m_ctx.aux.empty()) {
++    if (!m_ctx.aux.str.empty()) {
+       _DrawPreedit(m_ctx.aux, false);
+     }
+     if (m_candidateCount) {
+@@ -1217,6 +1256,22 @@ LRESULT WeaselPanel::MsgHandler(HWND hwnd,
+       Refresh();
+       return 0;
+     case WM_TIMER:
++      if (wParam == CANDIDATE_TIMER) {
++        // KillTimer doesn't remove a WM_TIMER already in the message queue.
++        if (!m_candidateDeadline)
++          return 0;
++        const auto now = ::GetTickCount64();
++        if (now < m_candidateDeadline &&
++            ::SetTimer(m_hWnd, CANDIDATE_TIMER,
++                       static_cast<UINT>(m_candidateDeadline - now), nullptr))
++          return 0;
++        _CancelCandidateTimer();
++        if (_DelayCandidates() && !hide_candidates &&
++            m_pendingSerial == m_status.input_serial &&
++            m_pendingDelay == m_status.candidate_delay)
++          _ShowNow(SW_SHOWNA);
++        return 0;
++      }
+       if (wParam == AUTOREV_TIMER) {
+         ::KillTimer(m_hWnd, AUTOREV_TIMER);
+         m_clickTimer = 0;
+diff --git a/WeaselUI/WeaselPanel.h b/WeaselUI/WeaselPanel.h
+index 120aa1a..486b103 100644
+--- a/WeaselUI/WeaselPanel.h
++++ b/WeaselUI/WeaselPanel.h
+@@ -34,6 +34,7 @@ class WeaselPanel {
+ 
+   static const int AUTOREV_TIMER = 20241209;
+   static const int AUTOHIDE_TIMER = 20241107;
++  static constexpr UINT_PTR CANDIDATE_TIMER = 20241210;
+ 
+   HWND hwnd() const;
+ 
+@@ -78,6 +79,9 @@ class WeaselPanel {
+ 
+   // helper to clear any active timers
+   void _ClearTimers();
++  void _CancelCandidateTimer();
++  void _ShowNow(int command);
++  bool _DelayCandidates() const;
+ 
+   RECT m_inputPos{0, 0, 0, 0};
+   CPoint m_lastCursorPos = {-1, -1};
+@@ -126,6 +130,9 @@ class WeaselPanel {
+   RECT m_drag_window{0, 0, 0, 0};
+   UINT_PTR m_clickTimer = 0;
+   UINT_PTR m_autoHideTimer = 0;
++  ULONGLONG m_candidateDeadline = 0;
++  unsigned m_pendingSerial = 0;
++  unsigned m_pendingDelay = 0;
+   int m_lastWindowWidth = -1;
+   int m_lastWindowHeight = -1;
+ 
+diff --git a/WeaselUI/WeaselUI.cpp b/WeaselUI/WeaselUI.cpp
+index f4e0995..4f61bba 100644
+--- a/WeaselUI/WeaselUI.cpp
++++ b/WeaselUI/WeaselUI.cpp
+@@ -55,6 +55,10 @@ void UI::UpdateInputPosition(RECT const& rc) {
+ void UI::Update(const Context& ctx, const Status& status) {
+   if (ctx_ == ctx && status_ == status)
+     return;
++  // A visible switcher must not bypass the next schema's first delay.
++  if (status.candidate_delay && status.schema_id != status_.schema_id &&
++      !in_server_)
++    Hide();
+   ctx_ = ctx;
+   status_ = status;
+   if (style_.candidate_abbreviate_length > 0) {
+diff --git a/include/RimeWithWeasel.h b/include/RimeWithWeasel.h
+index 2cff323..e75d68a 100644
+--- a/include/RimeWithWeasel.h
++++ b/include/RimeWithWeasel.h
+@@ -27,6 +27,8 @@ struct SessionStatus {
+     RIME_STRUCT(RimeStatus, status);
+   }
+   weasel::UIStyle style;
++  int candidate_delay = 0;
++  unsigned input_serial = 0;
+   RimeStatus status;
+   bool __synced;
+   RimeSessionId session_id;
+@@ -109,6 +111,7 @@ class RimeWithWeaselHandler : public weasel::RequestHandler {
+   std::string m_last_schema_id;
+   std::string m_last_app_name;
+   weasel::UIStyle m_base_style;
++  int m_base_candidate_delay = 0;
+   std::map<std::string, bool> m_show_notifications;
+   std::map<std::string, bool> m_show_notifications_base;
+   std::function<void()> _UpdateUICallback;
+diff --git a/include/WeaselIPCData.h b/include/WeaselIPCData.h
+index 7efd462..92c4e22 100644
+--- a/include/WeaselIPCData.h
++++ b/include/WeaselIPCData.h
+@@ -159,6 +159,7 @@ struct Status {
+   void reset() {
+     schema_name.clear();
+     schema_id.clear();
++    candidate_delay = input_serial = 0;
+     ascii_mode = false;
+     composing = false;
+     disabled = false;
+@@ -167,6 +168,8 @@ struct Status {
+   }
+   bool operator==(const Status& status) const {
+     return (status.schema_name == schema_name &&
++            status.candidate_delay == candidate_delay &&
++            status.input_serial == input_serial &&
+             status.schema_id == schema_id && status.ascii_mode == ascii_mode &&
+             status.composing == composing && status.disabled == disabled &&
+             status.full_shape == full_shape && status.type == type);
+@@ -175,6 +178,8 @@ struct Status {
+   std::wstring schema_name;
+   // 輸入方案 id
+   std::wstring schema_id;
++  unsigned candidate_delay = 0;
++  unsigned input_serial = 0;
+   // 轉換開關
+   bool ascii_mode;
+   // 寫作狀態
+diff --git a/output/data/weasel.yaml b/output/data/weasel.yaml
+index 0e208c9..b1bf413 100644
+--- a/output/data/weasel.yaml
++++ b/output/data/weasel.yaml
+@@ -29,6 +29,9 @@ style:
+   label_font_point: 14
+   comment_font_point: 14
+   candidate_abbreviate_length: 0
++  # Wait this many ms after the last handled key before first showing the
++  # candidate window. 0 shows it immediately. Can be overridden per schema.
++  candidate_delay: 0
+   click_to_capture: false
+   horizontal: false
+   fullscreen: false
