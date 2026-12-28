@@ -59,6 +59,9 @@ jobs:
           # 上游 PR #1971 的 TSF 部分（尚未合并）：宿主程序不是逐显示器 DPI 感知时（老版 QQ 等），把光标坐标换成物理屏幕坐标，混合缩放多显示器上候选框不再飞回主屏/只显示 2/3；窗口绘制部分与 0.18.0 的 WeaselUI 冲突，暂不带入。头文件是 CRLF，需忽略空白差异
           git apply --ignore-whitespace ..\scripts\weasel_patches\upstream-pr1971-mixed-dpi-tsf-coords.patch
           if ($LASTEXITCODE -ne 0) { throw '上游 PR #1971 补丁应用失败，请检查底座版本' }
+          # 上游 PR #2026（尚未合并）：TSF 的 d3d11/dxgi/dwrite/d2d1/dcomp 改为延迟加载，宿主进程不显示候选窗时不再把它们拉进进程；修游戏（激战2 Nexus 插件、原神 mod）的 d3d11.dll 被占用/冲突（上游 issue #2035）
+          git apply ..\scripts\weasel_patches\upstream-pr2026-delay-load-ui-libs.patch
+          if ($LASTEXITCODE -ne 0) { throw '上游 PR #2026 补丁应用失败，请检查底座版本' }
 
       - name: 改名为一维输入法
         shell: pwsh

@@ -1,0 +1,33 @@
+diff --git a/WeaselTSF/WeaselTSF.vcxproj b/WeaselTSF/WeaselTSF.vcxproj
+index 3ed804531a..69f7b7f46a 100644
+--- a/WeaselTSF/WeaselTSF.vcxproj
++++ b/WeaselTSF/WeaselTSF.vcxproj
+@@ -161,6 +161,11 @@
+     <OutDir>$(SolutionDir)output\</OutDir>
+     <IntDir>$(SolutionDir)msbuild\$(Configuration)\$(Platform)\$(ProjectName)\</IntDir>
+   </PropertyGroup>
++  <ItemDefinitionGroup>
++    <Link>
++      <DelayLoadDLLs>d2d1.dll;dwrite.dll;d3d11.dll;dxgi.dll;dcomp.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
++    </Link>
++  </ItemDefinitionGroup>
+   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+diff --git a/WeaselTSF/xmake.lua b/WeaselTSF/xmake.lua
+index adac83f639..7f714bc27c 100644
+--- a/WeaselTSF/xmake.lua
++++ b/WeaselTSF/xmake.lua
+@@ -3,7 +3,11 @@ target("WeaselTSF")
+   add_files("./*.cpp", "WeaselTSF.def")
+   add_rules("add_rcfiles", "use_weaselconstants")
+   add_deps("WeaselIPC", "WeaselUI")
+-  add_links("oleaut32")
++  add_links("oleaut32", "delayimp")
++  -- Loading the text service alone should not load the candidate UI renderer.
++  for _, dll in ipairs({"d2d1", "dwrite", "d3d11", "dxgi", "dcomp"}) do
++    add_shflags("/DELAYLOAD:" .. dll .. ".dll", {force = true})
++  end
+   add_cxflags("/GL-", {force = true})
+   local fname = ''
+   if is_arch("x86") then
