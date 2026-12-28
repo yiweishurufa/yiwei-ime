@@ -152,10 +152,10 @@ index 4e31c70..0225abb 100644
  
    bool compositionEnded = false;
 diff --git a/WeaselUI/WeaselPanel.cpp b/WeaselUI/WeaselPanel.cpp
-index 2acb471..2be7282 100644
+index 53f0301..1b2d987 100644
 --- a/WeaselUI/WeaselPanel.cpp
 +++ b/WeaselUI/WeaselPanel.cpp
-@@ -117,6 +117,7 @@ HWND WeaselPanel::hwnd() const {
+@@ -119,6 +119,7 @@ HWND WeaselPanel::hwnd() const {
  void WeaselPanel::_ClearTimers() {
    if (!m_hWnd)
      return;
@@ -163,7 +163,7 @@ index 2acb471..2be7282 100644
    if (m_clickTimer) {
      ::KillTimer(m_hWnd, AUTOREV_TIMER);
      m_clickTimer = 0;
-@@ -130,7 +131,8 @@ void WeaselPanel::_ClearTimers() {
+@@ -132,7 +133,8 @@ void WeaselPanel::_ClearTimers() {
  void WeaselPanel::ShowWithTimeout(size_t millisec) {
    if (!m_hWnd)
      return;
@@ -173,7 +173,7 @@ index 2acb471..2be7282 100644
    // cancel existing auto-hide timer if any
    if (m_autoHideTimer) {
      ::KillTimer(m_hWnd, m_autoHideTimer);
-@@ -144,7 +146,44 @@ bool WeaselPanel::IsCountingDown() const {
+@@ -146,7 +148,44 @@ bool WeaselPanel::IsCountingDown() const {
    return m_autoHideTimer != 0;
  }
  
@@ -187,7 +187,7 @@ index 2acb471..2be7282 100644
 +bool WeaselPanel::_DelayCandidates() const {
 +  return !m_in_server && !m_preview_mode && m_status.candidate_delay &&
 +         m_status.composing && !m_status.disabled && !m_status.ascii_mode &&
-+         m_status.schema_id != L".default" && m_ctx.aux.str.empty();
++         m_status.schema_id != L".default" && m_ctx.aux.empty();
 +}
 +
  void WeaselPanel::ShowWindow(int nCmdShow) {
@@ -215,55 +215,10 @@ index 2acb471..2be7282 100644
 +}
 +
 +void WeaselPanel::_ShowNow(int nCmdShow) {
+   if (IsLoaderLockHeld())
+     return;
    ::ShowWindow(m_hWnd, nCmdShow);
-   if (m_pD2D) {
-     if (nCmdShow != SW_HIDE) {
-@@ -217,7 +256,7 @@ void WeaselPanel::MoveTo(RECT rc) {
-       Refresh();
-       return;
-     }
--    if (m_istorepos != m_istorepos_buf || !m_ctx.aux.empty() ||
-+    if (m_istorepos != m_istorepos_buf || !m_ctx.aux.str.empty() ||
-         m_layout->ShouldDisplayStatusIcon()) {
-       RedrawWindow();
-     }
-@@ -268,7 +307,7 @@ void WeaselPanel::_CreateLayout() {
- 
- void WeaselPanel::_UpdateHideCandidates() {
-   bool should_show_icon =
--      (m_status.ascii_mode || !m_status.composing || !m_ctx.aux.empty());
-+      (m_status.ascii_mode || !m_status.composing || !m_ctx.aux.str.empty());
-   m_candidateCount = MIN((int)m_ctx.cinfo.candies.size(), MAX_CANDIDATES_COUNT);
-   // When candidate list vanishes, release sticky top/bottom placement state.
-   if (m_lastCandidateCount > 0 && m_candidateCount == 0) {
-@@ -280,7 +319,7 @@ void WeaselPanel::_UpdateHideCandidates() {
-   // icon status; 2)only icon(ascii mode switching)
-   bool show_tips =
-       m_in_server &&
--      ((!m_ctx.aux.empty() && m_ctx.cinfo.empty() && m_ctx.preedit.empty()) ||
-+      ((!m_ctx.aux.str.empty() && m_ctx.cinfo.empty() && m_ctx.preedit.empty()) ||
-        (m_ctx.empty() && should_show_icon));
-   // show schema menu status: schema_id == L".default"
-   bool show_schema_menu = m_status.schema_id == L".default";
-@@ -437,7 +476,7 @@ void WeaselPanel::DoPaint() {
-   if (!hide_candidates) {
-     const bool should_draw_background =
-         ((!m_ctx.empty() && !m_style.inline_preedit) ||
--         (m_style.inline_preedit && (m_candidateCount || !m_ctx.aux.empty())));
-+         (m_style.inline_preedit && (m_candidateCount || !m_ctx.aux.str.empty())));
-     if (should_draw_background) {
-       CRect& rc = m_layout->GetContentRect();
-       IsToRoundStruct roundInfo;
-@@ -452,7 +491,7 @@ void WeaselPanel::DoPaint() {
-     if (!m_layout->IsInlinePreedit() && !m_ctx.preedit.empty()) {
-       _DrawPreedit(m_ctx.preedit, true);
-     }
--    if (!m_ctx.aux.empty()) {
-+    if (!m_ctx.aux.str.empty()) {
-       _DrawPreedit(m_ctx.aux, false);
-     }
-     if (m_candidateCount) {
-@@ -1217,6 +1256,22 @@ LRESULT WeaselPanel::MsgHandler(HWND hwnd,
+@@ -1266,6 +1305,22 @@ LRESULT WeaselPanel::MsgHandler(HWND hwnd,
        Refresh();
        return 0;
      case WM_TIMER:
@@ -287,10 +242,10 @@ index 2acb471..2be7282 100644
          ::KillTimer(m_hWnd, AUTOREV_TIMER);
          m_clickTimer = 0;
 diff --git a/WeaselUI/WeaselPanel.h b/WeaselUI/WeaselPanel.h
-index 120aa1a..486b103 100644
+index a3ca259..41dc424 100644
 --- a/WeaselUI/WeaselPanel.h
 +++ b/WeaselUI/WeaselPanel.h
-@@ -34,6 +34,7 @@ class WeaselPanel {
+@@ -35,6 +35,7 @@ class WeaselPanel {
  
    static const int AUTOREV_TIMER = 20241209;
    static const int AUTOHIDE_TIMER = 20241107;
@@ -298,7 +253,7 @@ index 120aa1a..486b103 100644
  
    HWND hwnd() const;
  
-@@ -78,6 +79,9 @@ class WeaselPanel {
+@@ -79,6 +80,9 @@ class WeaselPanel {
  
    // helper to clear any active timers
    void _ClearTimers();
@@ -308,7 +263,7 @@ index 120aa1a..486b103 100644
  
    RECT m_inputPos{0, 0, 0, 0};
    CPoint m_lastCursorPos = {-1, -1};
-@@ -126,6 +130,9 @@ class WeaselPanel {
+@@ -127,6 +131,9 @@ class WeaselPanel {
    RECT m_drag_window{0, 0, 0, 0};
    UINT_PTR m_clickTimer = 0;
    UINT_PTR m_autoHideTimer = 0;
@@ -317,7 +272,7 @@ index 120aa1a..486b103 100644
 +  unsigned m_pendingDelay = 0;
    int m_lastWindowWidth = -1;
    int m_lastWindowHeight = -1;
- 
+   unsigned m_layoutGeneration = 0;
 diff --git a/WeaselUI/WeaselUI.cpp b/WeaselUI/WeaselUI.cpp
 index f4e0995..4f61bba 100644
 --- a/WeaselUI/WeaselUI.cpp
