@@ -202,7 +202,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           python scripts/gen_scel_fixture.py "$env:RUNNER_TEMP\t.scel"
-          Start-Process -FilePath helper-out\YiweiHelper.exe -ArgumentList '--celldict-count',"$env:RUNNER_TEMP\t.scel" -Wait -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP\cd.txt"
+          Start-Process -FilePath helper-out\YiweiHelper.exe -ArgumentList '--celldict-count',"$env:RUNNER_TEMP\t.scel","$env:RUNNER_TEMP\cd.txt" -Wait -NoNewWindow
+          if (-not (Test-Path "$env:RUNNER_TEMP\cd.txt")) { throw '细胞词库自检没有产出结果（解析抛异常）' }
           $o = (Get-Content "$env:RUNNER_TEMP\cd.txt" -Raw -Encoding UTF8).Trim()
           Write-Host $o
           if (-not $o.StartsWith('3 ')) { throw "细胞词库解析异常：$o" }

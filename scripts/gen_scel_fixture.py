@@ -19,4 +19,5 @@ for w, parts in WORDS:
     idxs = b"".join(struct.pack("<H", PY.index(x)) for x in parts)
     wb = w.encode("utf-16-le")
     d += struct.pack("<HH", 1, len(idxs)) + idxs + struct.pack("<H", len(wb)) + wb + struct.pack("<H", 0)
+d += b"\0" * max(0, 0x2700 - len(d))  # 解析器要求至少 0x2700 字节；零填充遇 pyLen=0 即停
 open(sys.argv[1], "wb").write(d)

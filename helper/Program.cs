@@ -39,10 +39,12 @@ namespace Yiwei
         {
             var command = string.Join(" ", args).Trim();
             // 开发自检：--celldict-count <文件> 输出细胞词库（.scel/.qpyd/.bdict）解析出的条数与前 3 条，不启动助手。
-            if (args.Length == 2 && args[0] == "--celldict-count")
+            if ((args.Length == 2 || args.Length == 3) && args[0] == "--celldict-count")
             {
                 var items = CellDict.ParseAny(File.ReadAllBytes(args[1]));
-                Console.WriteLine(items.Count + " " + string.Join("|", items.Take(3)));
+                var line = items.Count + " " + string.Join("|", items.Take(3));
+                if (args.Length == 3) File.WriteAllText(args[2], line, new System.Text.UTF8Encoding(false)); // WinExe 的标准输出在 CI 里不可靠，可改写文件
+                else Console.WriteLine(line);
                 return;
             }
             if (command.StartsWith("/")) Log.Write("start: " + command + " il=" + ProcessTrust.Describe());
