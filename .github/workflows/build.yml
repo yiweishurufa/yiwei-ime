@@ -197,6 +197,16 @@ jobs:
           Get-ChildItem helper-out -Filter *.dll -ErrorAction SilentlyContinue | Copy-Item -Destination weasel\output\helperlibs\ -Force
           Get-ChildItem weasel\output\helperlibs
 
+      - name: 细胞词库解析自检（合成 .scel 应解析出 3 条）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python scripts/gen_scel_fixture.py "$env:RUNNER_TEMP\t.scel"
+          Start-Process -FilePath helper-out\YiweiHelper.exe -ArgumentList '--celldict-count',"$env:RUNNER_TEMP\t.scel" -Wait -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP\cd.txt"
+          $o = (Get-Content "$env:RUNNER_TEMP\cd.txt" -Raw -Encoding UTF8).Trim()
+          Write-Host $o
+          if (-not $o.StartsWith('3 ')) { throw "细胞词库解析异常：$o" }
+
       - name: 编译输入法并打包
         shell: pwsh
         working-directory: weasel
