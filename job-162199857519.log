@@ -1,0 +1,1032 @@
+﻿2026-12-29T02:32:29.5313851Z Current runner version: '2.338.2'
+2026-12-29T02:32:29.5332961Z ##[group]Runner Image Provisioner
+2026-12-29T02:32:29.5333547Z Hosted Compute Agent
+2026-12-29T02:32:29.5333941Z Version: 20261207.648
+2026-12-29T02:32:29.5334386Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T02:32:29.5334893Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T02:32:29.5335392Z Worker ID: {c09d3327-39dc-4b5f-8c7a-4132e8199193}
+2026-12-29T02:32:29.5335887Z Region: westcentralus
+2026-12-29T02:32:29.5336268Z Cloud: Azure
+2026-12-29T02:32:29.5336635Z ##[endgroup]
+2026-12-29T02:32:29.5337563Z ##[group]Operating System
+2026-12-29T02:32:29.5338004Z Microsoft Windows Server 2022
+2026-12-29T02:32:29.5338719Z 10.0.20348
+2026-12-29T02:32:29.5339117Z Datacenter
+2026-12-29T02:32:29.5339493Z ##[endgroup]
+2026-12-29T02:32:29.5339866Z ##[group]Runner Image
+2026-12-29T02:32:29.5340290Z Image: windows-2022
+2026-12-29T02:32:29.5340683Z Version: 20261213.394.1
+2026-12-29T02:32:29.5341755Z Included Software: https://github.com/actions/runner-images/blob/win22/20261213.394/images/windows/Windows2022-Readme.md
+2026-12-29T02:32:29.5342872Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261213.394
+2026-12-29T02:32:29.5343548Z ##[endgroup]
+2026-12-29T02:32:29.5344392Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T02:32:29.5345833Z Actions: read
+2026-12-29T02:32:29.5346245Z Contents: write
+2026-12-29T02:32:29.5346628Z Metadata: read
+2026-12-29T02:32:29.5347005Z ##[endgroup]
+2026-12-29T02:32:29.5348548Z Secret source: Actions
+2026-12-29T02:32:29.5349190Z Cache mode: write
+2026-12-29T02:32:29.5349690Z Prepare workflow directory
+2026-12-29T02:32:29.5791187Z Prepare all required actions
+2026-12-29T02:32:29.5829697Z Getting action download info
+2026-12-29T02:32:29.9877007Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-29T02:32:30.0817384Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-29T02:32:30.1769239Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-29T02:32:30.4341678Z Complete job name: build
+2026-12-29T02:32:30.5928417Z ##[group]Run actions/checkout@v5
+2026-12-29T02:32:30.5929303Z with:
+2026-12-29T02:32:30.5929647Z   repository: yiweishurufa/yiwei-ime
+2026-12-29T02:32:30.5933211Z   token: ***
+2026-12-29T02:32:30.5933553Z   ssh-strict: true
+2026-12-29T02:32:30.5933886Z   ssh-user: git
+2026-12-29T02:32:30.5934226Z   persist-credentials: true
+2026-12-29T02:32:30.5934598Z   clean: true
+2026-12-29T02:32:30.5934941Z   sparse-checkout-cone-mode: true
+2026-12-29T02:32:30.5935349Z   fetch-depth: 1
+2026-12-29T02:32:30.5935696Z   fetch-tags: false
+2026-12-29T02:32:30.5936044Z   show-progress: true
+2026-12-29T02:32:30.5936386Z   lfs: false
+2026-12-29T02:32:30.5936702Z   submodules: false
+2026-12-29T02:32:30.5937045Z   set-safe-directory: true
+2026-12-29T02:32:30.5937432Z   allow-unsafe-pr-checkout: false
+2026-12-29T02:32:30.5938011Z env:
+2026-12-29T02:32:30.5938377Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:32:30.5938946Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:32:30.5939514Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:32:30.5940023Z   VERSION_MAJOR: 0
+2026-12-29T02:32:30.5996051Z   VERSION_MINOR: 1
+2026-12-29T02:32:30.5996683Z   VERSION_PATCH: 0
+2026-12-29T02:32:30.5997320Z   boost_version: 1.84.0
+2026-12-29T02:32:30.5998122Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:32:30.5999049Z   SDKVER: 10.0.19041.0
+2026-12-29T02:32:30.5999657Z ##[endgroup]
+2026-12-29T02:32:30.7161941Z Syncing repository: yiweishurufa/yiwei-ime
+2026-12-29T02:32:30.7163381Z ##[group]Getting Git version info
+2026-12-29T02:32:30.7163894Z Working directory is 'D:\a\yiwei-ime\yiwei-ime'
+2026-12-29T02:32:30.7761698Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T02:32:31.0363723Z git version 2.56.1.windows.2
+2026-12-29T02:32:31.0394175Z ##[endgroup]
+2026-12-29T02:32:31.0408334Z Temporarily overriding HOME='D:\a\_temp\4e8d6aa7-81c1-4489-a2c5-8790c1e7b501' before making global git config changes
+2026-12-29T02:32:31.0409464Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T02:32:31.0416827Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\yiwei-ime\yiwei-ime
+2026-12-29T02:32:31.0844645Z Deleting the contents of 'D:\a\yiwei-ime\yiwei-ime'
+2026-12-29T02:32:31.0848316Z ##[group]Initializing the repository
+2026-12-29T02:32:31.0855299Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\yiwei-ime\yiwei-ime
+2026-12-29T02:32:31.1460128Z Initialized empty Git repository in D:/a/yiwei-ime/yiwei-ime/.git/
+2026-12-29T02:32:31.1486333Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/yiweishurufa/yiwei-ime
+2026-12-29T02:32:31.1844494Z ##[endgroup]
+2026-12-29T02:32:31.1845092Z ##[group]Disabling automatic garbage collection
+2026-12-29T02:32:31.1855497Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-29T02:32:31.2088801Z ##[endgroup]
+2026-12-29T02:32:31.2089669Z ##[group]Setting up auth
+2026-12-29T02:32:31.2097364Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T02:32:31.2312996Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T02:32:32.2677839Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T02:32:32.2890747Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T02:32:32.6497499Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T02:32:32.6719809Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T02:32:33.0404580Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-29T02:32:33.0626316Z ##[endgroup]
+2026-12-29T02:32:33.0626944Z ##[group]Fetching the repository
+2026-12-29T02:32:33.0636532Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8883b2227b908fb9c39b4bc26a1f720654eae5f6:refs/remotes/origin/main
+2026-12-29T02:32:34.4033601Z From https://github.com/yiweishurufa/yiwei-ime
+2026-12-29T02:32:34.4034343Z  * [new ref]         8883b2227b908fb9c39b4bc26a1f720654eae5f6 -> origin/main
+2026-12-29T02:32:34.4055356Z ##[endgroup]
+2026-12-29T02:32:34.4055904Z ##[group]Determining the checkout info
+2026-12-29T02:32:34.4057505Z ##[endgroup]
+2026-12-29T02:32:34.4065647Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-29T02:32:34.4356828Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-29T02:32:34.4604909Z ##[group]Checking out the ref
+2026-12-29T02:32:34.4611816Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-29T02:32:34.5571075Z Switched to a new branch 'main'
+2026-12-29T02:32:34.5583861Z branch 'main' set up to track 'origin/main'.
+2026-12-29T02:32:34.5610796Z ##[endgroup]
+2026-12-29T02:32:34.5899431Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-29T02:32:34.6092807Z 8883b2227b908fb9c39b4bc26a1f720654eae5f6
+2026-12-29T02:32:34.6368150Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:32:34.6368559Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:32:34.6369413Z [36;1mgit clone $env:WEASEL_REPO weasel[0m
+2026-12-29T02:32:34.6369634Z [36;1mcd weasel[0m
+2026-12-29T02:32:34.6369813Z [36;1mgit checkout $env:WEASEL_SHA[0m
+2026-12-29T02:32:34.6370030Z [36;1mgit fetch origin $env:WEASEL_UI_SHA[0m
+2026-12-29T02:32:34.6370274Z [36;1mgit checkout $env:WEASEL_UI_SHA -- WeaselUI[0m
+2026-12-29T02:32:34.6370551Z [36;1mgit submodule update --init --recursive[0m
+2026-12-29T02:32:34.6370810Z [36;1mgit fetch --tags[0m
+2026-12-29T02:32:34.6371149Z [36;1m# 上游 PR #2003（尚未合并）：修 TSF 选区 range 泄漏、管道连接失败句柄泄漏、服务端在锁外写回复（某个程序不读回复时不再卡住其它程序）、语言栏图标不再共享句柄[0m
+2026-12-29T02:32:34.6371601Z [36;1mgit apply ..\scripts\weasel_patches\upstream-pr2003-leaks-and-pipe-lock.patch[0m
+2026-12-29T02:32:34.6371993Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #2003 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6372340Z [36;1m# 上游 PR #2008（尚未合并）：切到英文后候选 UI 不再残留（读屏软件不再念旧候选）[0m
+2026-12-29T02:32:34.6372690Z [36;1mgit apply ..\scripts\weasel_patches\upstream-pr2008-end-stale-candidate-ui.patch[0m
+2026-12-29T02:32:34.6373087Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #2008 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6373530Z [36;1m# 上游 PR #2000（尚未合并）：密码框恒不学词、私密窗口默认不学词（weasel.yaml respect_private_input 可关）；需 librime 带 private_mode 才生效，旧版忽略该选项、不影响使用[0m
+2026-12-29T02:32:34.6374053Z [36;1mgit apply ..\scripts\weasel_patches\upstream-pr2000-private-input-no-learn.patch[0m
+2026-12-29T02:32:34.6374443Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #2000 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6374904Z [36;1m# 上游 PR #1971 的 TSF 部分（尚未合并）：宿主程序不是逐显示器 DPI 感知时（老版 QQ 等），把光标坐标换成物理屏幕坐标，混合缩放多显示器上候选框不再飞回主屏/只显示 2/3；窗口绘制部分与 0.18.0 的 WeaselUI 冲突，暂不带入。头文件是 CRLF，需忽略空白差异[0m
+2026-12-29T02:32:34.6375487Z [36;1mgit apply --ignore-whitespace ..\scripts\weasel_patches\upstream-pr1971-mixed-dpi-tsf-coords.patch[0m
+2026-12-29T02:32:34.6375958Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #1971 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6376462Z [36;1m# 上游 PR #2026（尚未合并）：TSF 的 d3d11/dxgi/dwrite/d2d1/dcomp 改为延迟加载，宿主进程不显示候选窗时不再把它们拉进进程；修游戏（激战2 Nexus 插件、原神 mod）的 d3d11.dll 被占用/冲突（上游 issue #2035）[0m
+2026-12-29T02:32:34.6376994Z [36;1mgit apply ..\scripts\weasel_patches\upstream-pr2026-delay-load-ui-libs.patch[0m
+2026-12-29T02:32:34.6377369Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #2026 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6377764Z [36;1m# 上游 PR #2041（尚未合并）：可选 style/candidate_delay（毫秒，默认 0=立即显示）；首次显示候选框前等一小会儿，盲打五笔/虎码时不再每键闪一下；新增字段为可选，旧 DLL 兼容[0m
+2026-12-29T02:32:34.6378247Z [36;1mgit apply --ignore-whitespace ..\scripts\weasel_patches\upstream-pr2041-candidate-delay.patch[0m
+2026-12-29T02:32:34.6378648Z [36;1mif ($LASTEXITCODE -ne 0) { throw '上游 PR #2041 补丁应用失败，请检查底座版本' }[0m
+2026-12-29T02:32:34.6475055Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:32:34.6475358Z env:
+2026-12-29T02:32:34.6475648Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:32:34.6475940Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:32:34.6476271Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:32:34.6476520Z   VERSION_MAJOR: 0
+2026-12-29T02:32:34.6476683Z   VERSION_MINOR: 1
+2026-12-29T02:32:34.6476831Z   VERSION_PATCH: 0
+2026-12-29T02:32:34.6476990Z   boost_version: 1.84.0
+2026-12-29T02:32:34.6477222Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:32:34.6477476Z   SDKVER: 10.0.19041.0
+2026-12-29T02:32:34.6477639Z ##[endgroup]
+2026-12-29T02:32:34.8971889Z Cloning into 'weasel'...
+2026-12-29T02:32:36.3206560Z Note: switching to '82b50c9e9b9ee0bd31357db6f25ddc804546c7f7'.
+2026-12-29T02:32:36.3206954Z 
+2026-12-29T02:32:36.3207214Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T02:32:36.3207890Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T02:32:36.3210312Z state without impacting any branches by switching back to a branch.
+2026-12-29T02:32:36.3210756Z 
+2026-12-29T02:32:36.3211175Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T02:32:36.3211753Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T02:32:36.3212091Z 
+2026-12-29T02:32:36.3212261Z   git switch -c <new-branch-name>
+2026-12-29T02:32:36.3212493Z 
+2026-12-29T02:32:36.3212623Z Or undo this operation with:
+2026-12-29T02:32:36.3212831Z 
+2026-12-29T02:32:36.3212929Z   git switch -
+2026-12-29T02:32:36.3213087Z 
+2026-12-29T02:32:36.3213350Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T02:32:36.3213744Z 
+2026-12-29T02:32:36.3213927Z HEAD is now at 82b50c9 Guard optional preedit cursor field
+2026-12-29T02:32:36.6292381Z From https://github.com/rime/weasel
+2026-12-29T02:32:36.6293061Z  * branch            4a21139c6cbd7157da36e404369e9ab596b931e6 -> FETCH_HEAD
+2026-12-29T02:32:37.1765554Z Submodule 'librime' (https://github.com/rime/librime.git) registered for path 'librime'
+2026-12-29T02:32:37.1774842Z Submodule 'plum' (https://github.com/rime/plum.git) registered for path 'plum'
+2026-12-29T02:32:37.2080308Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime'...
+2026-12-29T02:32:38.3493299Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/plum'...
+2026-12-29T02:32:38.9977975Z Submodule path 'librime': checked out '1c23358157934bd6e6d6981f0c0164f05393b497'
+2026-12-29T02:32:39.0053348Z Submodule 'glog' (https://github.com/google/glog.git) registered for path 'librime/deps/glog'
+2026-12-29T02:32:39.0062350Z Submodule 'googletest' (https://github.com/google/googletest.git) registered for path 'librime/deps/googletest'
+2026-12-29T02:32:39.0070761Z Submodule 'leveldb' (https://github.com/google/leveldb.git) registered for path 'librime/deps/leveldb'
+2026-12-29T02:32:39.0079000Z Submodule 'marisa-trie' (https://github.com/rime/marisa-trie.git) registered for path 'librime/deps/marisa-trie'
+2026-12-29T02:32:39.0087393Z Submodule 'opencc' (https://github.com/BYVoid/OpenCC.git) registered for path 'librime/deps/opencc'
+2026-12-29T02:32:39.0097515Z Submodule 'yaml-cpp' (https://github.com/jbeder/yaml-cpp.git) registered for path 'librime/deps/yaml-cpp'
+2026-12-29T02:32:39.0376034Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/glog'...
+2026-12-29T02:32:39.9288679Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/googletest'...
+2026-12-29T02:32:41.9963918Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/leveldb'...
+2026-12-29T02:32:42.6851320Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/marisa-trie'...
+2026-12-29T02:32:43.2633771Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/opencc'...
+2026-12-29T02:32:44.9844562Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/yaml-cpp'...
+2026-12-29T02:32:46.1600195Z Submodule path 'librime/deps/glog': checked out '7b134a5c82c0c0b5698bb6bf7a835b230c5638e4'
+2026-12-29T02:32:46.2766451Z Submodule path 'librime/deps/googletest': checked out 'f8d7d77c06936315286eb55f8de22cd23c188571'
+2026-12-29T02:32:46.3517791Z Submodule path 'librime/deps/leveldb': checked out '99b3c03b3284f5886f9ef9a4ef703d57373e61be'
+2026-12-29T02:32:46.3591860Z Submodule 'third_party/benchmark' (https://github.com/google/benchmark) registered for path 'librime/deps/leveldb/third_party/benchmark'
+2026-12-29T02:32:46.3599651Z Submodule 'third_party/googletest' (https://github.com/google/googletest.git) registered for path 'librime/deps/leveldb/third_party/googletest'
+2026-12-29T02:32:46.3763472Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/leveldb/third_party/benchmark'...
+2026-12-29T02:32:47.2058681Z Cloning into 'D:/a/yiwei-ime/yiwei-ime/weasel/librime/deps/leveldb/third_party/googletest'...
+2026-12-29T02:32:49.3877413Z Submodule path 'librime/deps/leveldb/third_party/benchmark': checked out 'bf585a2789e30585b4e3ce6baf11ef2750b54677'
+2026-12-29T02:32:49.5348744Z Submodule path 'librime/deps/leveldb/third_party/googletest': checked out 'c27acebba3b3c7d94209e0467b0a801db4af73ed'
+2026-12-29T02:32:49.6218360Z Submodule path 'librime/deps/marisa-trie': checked out '0d4e8ab58eec355facf8f65ff11ef811b330e373'
+2026-12-29T02:32:49.8781383Z Submodule path 'librime/deps/opencc': checked out 'e5d6c5f1b78e28a5797e7ad3ede3513314e544b7'
+2026-12-29T02:32:50.0021186Z Submodule path 'librime/deps/yaml-cpp': checked out 'f7320141120f720aecc4c32be25586e7da9eb978'
+2026-12-29T02:32:50.0561151Z Submodule path 'plum': checked out 'cab9ed35289f2022b6888503750d2dfb1851dbe0'
+2026-12-29T02:32:50.5880997Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:32:50.5881338Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:32:50.5881578Z [36;1mpython scripts/rebrand.py weasel[0m
+2026-12-29T02:32:50.5881868Z [36;1mCopy-Item assets\yiwei.ico weasel\resource\weasel.ico -Force[0m
+2026-12-29T02:32:50.5882205Z [36;1mCopy-Item assets\installer-*.bmp weasel\resource\ -Force[0m
+2026-12-29T02:32:50.5882518Z [36;1mCopy-Item assets\zh.ico weasel\resource\zh.ico -Force[0m
+2026-12-29T02:32:50.5882811Z [36;1mCopy-Item assets\en.ico weasel\resource\en.ico -Force[0m
+2026-12-29T02:32:50.5883110Z [36;1mCopy-Item weasel\env.vs2022.bat weasel\env.bat[0m
+2026-12-29T02:32:50.5911037Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:32:50.5911307Z env:
+2026-12-29T02:32:50.5911509Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:32:50.5911796Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:32:50.5912098Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:32:50.5912332Z   VERSION_MAJOR: 0
+2026-12-29T02:32:50.5912489Z   VERSION_MINOR: 1
+2026-12-29T02:32:50.5912645Z   VERSION_PATCH: 0
+2026-12-29T02:32:50.5912796Z   boost_version: 1.84.0
+2026-12-29T02:32:50.5913016Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:32:50.5913262Z   SDKVER: 10.0.19041.0
+2026-12-29T02:32:50.5913420Z ##[endgroup]
+2026-12-29T02:32:51.5191683Z rebranded 53 files
+2026-12-29T02:32:51.6295357Z ##[group]Run actions/cache@v5
+2026-12-29T02:32:51.6295627Z with:
+2026-12-29T02:32:51.6295835Z   path: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:32:51.6296103Z   key: Windows-boost-1.84.0-x86x64-arm64
+2026-12-29T02:32:51.6296326Z   enableCrossOsArchive: false
+2026-12-29T02:32:51.6296516Z   fail-on-cache-miss: false
+2026-12-29T02:32:51.6296688Z   lookup-only: false
+2026-12-29T02:32:51.6296845Z   save-always: false
+2026-12-29T02:32:51.6297004Z env:
+2026-12-29T02:32:51.6297187Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:32:51.6297461Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:32:51.6297728Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:32:51.6297952Z   VERSION_MAJOR: 0
+2026-12-29T02:32:51.6298105Z   VERSION_MINOR: 1
+2026-12-29T02:32:51.6298254Z   VERSION_PATCH: 0
+2026-12-29T02:32:51.6298402Z   boost_version: 1.84.0
+2026-12-29T02:32:51.6298642Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:32:51.6298894Z   SDKVER: 10.0.19041.0
+2026-12-29T02:32:51.6299054Z ##[endgroup]
+2026-12-29T02:32:52.0154250Z Cache hit for: Windows-boost-1.84.0-x86x64-arm64
+2026-12-29T02:32:53.2116001Z Received 92274688 of 343596687 (26.9%), 87.6 MBs/sec
+2026-12-29T02:32:54.2110112Z Received 176160768 of 343596687 (51.3%), 83.7 MBs/sec
+2026-12-29T02:32:55.2165973Z Received 318767104 of 343596687 (92.8%), 100.9 MBs/sec
+2026-12-29T02:32:55.6063322Z Received 343596687 of 343596687 (100.0%), 96.3 MBs/sec
+2026-12-29T02:32:55.6067764Z Cache Size: ~328 MB (343596687 B)
+2026-12-29T02:32:55.6167362Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/ea06c7d5-958b-46bd-b1c4-f7f4813db02f/cache.tzst -P -C D:/a/yiwei-ime/yiwei-ime --force-local --use-compress-program "zstd -d"
+2026-12-29T02:33:14.2328172Z Cache restored successfully
+2026-12-29T02:33:14.2533608Z Cache restored from key: Windows-boost-1.84.0-x86x64-arm64
+2026-12-29T02:33:14.2748914Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:14.2749279Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:14.2750570Z [36;1m$vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath[0m
+2026-12-29T02:33:14.2751239Z [36;1m$bat = Join-Path $vs 'VC\Auxiliary\Build\vcvarsall.bat'[0m
+2026-12-29T02:33:14.2751616Z [36;1m$before = @{}; Get-ChildItem env: | ForEach-Object { $before[$_.Name] = $_.Value }[0m
+2026-12-29T02:33:14.2751989Z [36;1mcmd /c "`"$bat`" x64 $env:SDKVER && set" | ForEach-Object {[0m
+2026-12-29T02:33:14.2752324Z [36;1m  if ($_ -match '^([^=]+)=(.*)$' -and $before[$matches[1]] -ne $matches[2]) {[0m
+2026-12-29T02:33:14.2752766Z [36;1m    if ($matches[1] -eq 'Path') { "PATH=$($matches[2])" | Out-File $env:GITHUB_ENV -Append -Encoding utf8 }[0m
+2026-12-29T02:33:14.2753271Z [36;1m    else { "$($matches[1])=$($matches[2])" | Out-File $env:GITHUB_ENV -Append -Encoding utf8 }[0m
+2026-12-29T02:33:14.2753590Z [36;1m  }[0m
+2026-12-29T02:33:14.2753749Z [36;1m}[0m
+2026-12-29T02:33:14.2783023Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:14.2783296Z env:
+2026-12-29T02:33:14.2783511Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:14.2783811Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:14.2784089Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:14.2784324Z   VERSION_MAJOR: 0
+2026-12-29T02:33:14.2784481Z   VERSION_MINOR: 1
+2026-12-29T02:33:14.2784637Z   VERSION_PATCH: 0
+2026-12-29T02:33:14.2784806Z   boost_version: 1.84.0
+2026-12-29T02:33:14.2785052Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:14.2785333Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:14.2785510Z ##[endgroup]
+2026-12-29T02:33:19.4486275Z ##[group]Run actions/cache@v5
+2026-12-29T02:33:19.4486553Z with:
+2026-12-29T02:33:19.4487293Z   path: D:\a\yiwei-ime\yiwei-ime\winsparkle\x64\Release\WinSparkle.dll
+D:\a\yiwei-ime\yiwei-ime\winsparkle\x64\Release\WinSparkle.lib
+D:\a\yiwei-ime\yiwei-ime\winsparkle\Release\WinSparkle.dll
+D:\a\yiwei-ime\yiwei-ime\winsparkle\Release\WinSparkle.lib
+
+2026-12-29T02:33:19.4488081Z   key: Windows-winsparkle-v0.9.2-bundled
+2026-12-29T02:33:19.4488323Z   enableCrossOsArchive: false
+2026-12-29T02:33:19.4488527Z   fail-on-cache-miss: false
+2026-12-29T02:33:19.4488721Z   lookup-only: false
+2026-12-29T02:33:19.4488896Z   save-always: false
+2026-12-29T02:33:19.4489061Z env:
+2026-12-29T02:33:19.4489265Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:19.4489547Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:19.4489825Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:19.4490057Z   VERSION_MAJOR: 0
+2026-12-29T02:33:19.4490252Z   VERSION_MINOR: 1
+2026-12-29T02:33:19.4490416Z   VERSION_PATCH: 0
+2026-12-29T02:33:19.4490580Z   boost_version: 1.84.0
+2026-12-29T02:33:19.4490821Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:19.4491081Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:19.4491265Z   CommandPromptType: Native
+2026-12-29T02:33:19.4491555Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:19.4491968Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:19.4493757Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:19.4495575Z   Framework40Version: v4.0
+2026-12-29T02:33:19.4495803Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:19.4496082Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:19.4496319Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:19.4496524Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:19.4496941Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:19.4497409Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:19.4497788Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:19.4499537Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:19.4501124Z   is_x64_arch: true
+2026-12-29T02:33:19.4504972Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:19.4507116Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:19.4508452Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:19.4519869Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:19.4530978Z   Platform: x64
+2026-12-29T02:33:19.4531153Z   PROMPT: $P$G
+2026-12-29T02:33:19.4531324Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:19.4531572Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:19.4531976Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:19.4532400Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:19.4532776Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:19.4533231Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:19.4533734Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:19.4534089Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:19.4534285Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:19.4534592Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:19.4534993Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:19.4535180Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:19.4535362Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:19.4535554Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:19.4535741Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:19.4535989Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:19.4536370Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:19.4536766Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:19.4537310Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:19.4537822Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:19.4538149Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:19.4538408Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:19.4538712Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:19.4539024Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:19.4539396Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:19.4539917Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:19.4540280Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:19.4540550Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:19.4547604Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:19.4554803Z ##[endgroup]
+2026-12-29T02:33:19.8411329Z Cache hit for: Windows-winsparkle-v0.9.2-bundled
+2026-12-29T02:33:20.6779581Z Received 2312070 of 2312070 (100.0%), 3.5 MBs/sec
+2026-12-29T02:33:20.6780847Z Cache Size: ~2 MB (2312070 B)
+2026-12-29T02:33:20.6801638Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/ee3320da-40c9-4b09-87e8-0c6f769736c7/cache.tzst -P -C D:/a/yiwei-ime/yiwei-ime --force-local --use-compress-program "zstd -d"
+2026-12-29T02:33:20.7165230Z Cache restored successfully
+2026-12-29T02:33:20.7245131Z Cache restored from key: Windows-winsparkle-v0.9.2-bundled
+2026-12-29T02:33:20.7430039Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:20.7430411Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:20.7430738Z [36;1mcopy .\winsparkle\x64\Release\WinSparkle.dll .\weasel\output\[0m
+2026-12-29T02:33:20.7431108Z [36;1mcopy .\winsparkle\x64\Release\WinSparkle.lib .\weasel\lib64\[0m
+2026-12-29T02:33:20.7431487Z [36;1mcopy .\winsparkle\Release\WinSparkle.dll .\weasel\output\Win32\[0m
+2026-12-29T02:33:20.7431842Z [36;1mcopy .\winsparkle\Release\WinSparkle.lib .\weasel\lib\[0m
+2026-12-29T02:33:20.7460689Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:20.7460973Z env:
+2026-12-29T02:33:20.7461201Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:20.7461504Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:20.7461793Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:20.7462049Z   VERSION_MAJOR: 0
+2026-12-29T02:33:20.7462261Z   VERSION_MINOR: 1
+2026-12-29T02:33:20.7462421Z   VERSION_PATCH: 0
+2026-12-29T02:33:20.7462592Z   boost_version: 1.84.0
+2026-12-29T02:33:20.7462843Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:20.7463106Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:20.7463301Z   CommandPromptType: Native
+2026-12-29T02:33:20.7463604Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:20.7464024Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:20.7465799Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:20.7467458Z   Framework40Version: v4.0
+2026-12-29T02:33:20.7467693Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:20.7467996Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:20.7468256Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:20.7468474Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:20.7468898Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:20.7469369Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:20.7469764Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:20.7471508Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:20.7473249Z   is_x64_arch: true
+2026-12-29T02:33:20.7475981Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:20.7478065Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:20.7479337Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:20.7490701Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:20.7501779Z   Platform: x64
+2026-12-29T02:33:20.7501952Z   PROMPT: $P$G
+2026-12-29T02:33:20.7502135Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:20.7502389Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:20.7502795Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:20.7503224Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:20.7503612Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:20.7504079Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:20.7504590Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:20.7504965Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:20.7505172Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:20.7505477Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:20.7505820Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:20.7506011Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:20.7506210Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:20.7506397Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:20.7506594Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:20.7506858Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:20.7507248Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:20.7507653Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:20.7508190Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:20.7508709Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:20.7509121Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:20.7509383Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:20.7509694Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:20.7510009Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:20.7510389Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:20.7510911Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:20.7511272Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:20.7511469Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:20.7518080Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:20.7524779Z ##[endgroup]
+2026-12-29T02:33:21.0320580Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:21.0320946Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:21.0321230Z [36;1m# 带令牌访问 GitHub API，避免共享 IP 触发 403 限流；失败重试 3 次[0m
+2026-12-29T02:33:21.0321618Z [36;1m# librime 1.18.0 起发行包改名为 rime-<版本号>-Windows-msvc-x64.7z，小狼毫 82b50c9 的 get-rime.ps1 只认提交号[0m
+2026-12-29T02:33:21.0322073Z [36;1m# （#158–#160 因此失败）。改用上游 78ca35b（PR #1980）修好的 get-rime.ps1，固定 librime 1.19.0[0m
+2026-12-29T02:33:21.0322608Z [36;1m# （含 private_mode 不学词、用户词库缓存等；2026-12-19 发布）[0m
+2026-12-29T02:33:21.0323082Z [36;1mInvoke-WebRequest https://raw.githubusercontent.com/rime/weasel/78ca35b/get-rime.ps1 -OutFile get-rime.ps1[0m
+2026-12-29T02:33:21.0323517Z [36;1m$authorization = $env:GH_TOKEN[0m
+2026-12-29T02:33:21.0323746Z [36;1mfor ($i = 1; $i -le 3; $i++) {[0m
+2026-12-29T02:33:21.0323980Z [36;1m  .\get-rime.ps1 -use dev -tag 1.19.0[0m
+2026-12-29T02:33:21.0324302Z [36;1m  if (Test-Path .\include\rime_api.h) { break }[0m
+2026-12-29T02:33:21.0324618Z [36;1m  Write-Host "get-rime 第 $i 次失败，30 秒后重试"; Start-Sleep 30[0m
+2026-12-29T02:33:21.0324877Z [36;1m}[0m
+2026-12-29T02:33:21.0325119Z [36;1mif (-not (Test-Path .\include\rime_api.h)) { throw "获取 RIME 引擎失败" }[0m
+2026-12-29T02:33:21.0355345Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:21.0355637Z env:
+2026-12-29T02:33:21.0355845Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:21.0356143Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:21.0356449Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:21.0356689Z   VERSION_MAJOR: 0
+2026-12-29T02:33:21.0356856Z   VERSION_MINOR: 1
+2026-12-29T02:33:21.0357007Z   VERSION_PATCH: 0
+2026-12-29T02:33:21.0357174Z   boost_version: 1.84.0
+2026-12-29T02:33:21.0357410Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:21.0357671Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:21.0357865Z   CommandPromptType: Native
+2026-12-29T02:33:21.0358159Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:21.0358582Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:21.0360337Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:21.0361977Z   Framework40Version: v4.0
+2026-12-29T02:33:21.0362208Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:21.0362490Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:21.0362734Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:21.0362936Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:21.0363351Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:21.0363818Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:21.0365026Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:21.0368897Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:21.0371127Z   is_x64_arch: true
+2026-12-29T02:33:21.0372098Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:21.0374082Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:21.0375386Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:21.0386924Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:21.0398004Z   Platform: x64
+2026-12-29T02:33:21.0398169Z   PROMPT: $P$G
+2026-12-29T02:33:21.0398344Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:21.0398594Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:21.0398996Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:21.0399427Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:21.0399822Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:21.0400278Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:21.0400791Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:21.0401155Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:21.0401358Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:21.0401676Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:21.0402002Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:21.0402191Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:21.0402385Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:21.0402576Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:21.0402764Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:21.0403023Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:21.0403414Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:21.0403812Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:21.0404419Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:21.0404932Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:21.0405246Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:21.0405499Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:21.0405879Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:21.0406192Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:21.0406563Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:21.0407080Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:21.0407431Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:21.0407618Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:21.0414252Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:21.0423667Z   GH_TOKEN: ***
+2026-12-29T02:33:21.0423851Z ##[endgroup]
+2026-12-29T02:33:22.1264335Z ⏳ Downloading rime-1.19.0-Windows-msvc-x86.7z...
+2026-12-29T02:33:22.1264957Z ⏳ Downloading rime-1.19.0-Windows-msvc-x64.7z...
+2026-12-29T02:33:22.1305577Z ⏳ Downloading rime-deps-1.19.0-Windows-msvc-x64.7z...
+2026-12-29T02:33:22.1309221Z ⏳ Downloading rime-deps-1.19.0-Windows-msvc-x86.7z...
+2026-12-29T02:33:22.6226060Z ☑  Downloaded rime-deps-1.19.0-Windows-msvc-x86.7z to the current directory.
+2026-12-29T02:33:22.6402714Z ☑  Downloaded rime-deps-1.19.0-Windows-msvc-x64.7z to the current directory.
+2026-12-29T02:33:22.6501804Z ☑  Downloaded rime-1.19.0-Windows-msvc-x86.7z to the current directory.
+2026-12-29T02:33:22.6752768Z ☑  Downloaded rime-1.19.0-Windows-msvc-x64.7z to the current directory.
+2026-12-29T02:33:23.3046234Z ☑  Extracted rime-deps-1.19.0-Windows-msvc-x86.7z to rime-1.19.0-Windows-msvc-x86
+2026-12-29T02:33:23.5293041Z ☑  Extracted rime-deps-1.19.0-Windows-msvc-x64.7z to rime-1.19.0-Windows-msvc-x64
+2026-12-29T02:33:23.8191162Z ☑  Extracted rime-1.19.0-Windows-msvc-x86.7z to rime-1.19.0-Windows-msvc-x86
+2026-12-29T02:33:24.1121908Z ☑  Extracted rime-1.19.0-Windows-msvc-x64.7z to rime-1.19.0-Windows-msvc-x64
+2026-12-29T02:33:24.1441681Z ☑  rime-1.19.0-Windows-msvc-x86\dist\include\rime_*.h has been copied to include\
+2026-12-29T02:33:24.1461447Z ☑  rime-1.19.0-Windows-msvc-x86\dist\lib\rime.lib has been copied to lib\
+2026-12-29T02:33:24.1488626Z ☑  rime-1.19.0-Windows-msvc-x86\dist\lib\rime.dll has been copied to output\Win32\
+2026-12-29T02:33:24.1600447Z ☑  rime-1.19.0-Windows-msvc-x86\dist\lib\rime.pdb has been copied to output\Win32\
+2026-12-29T02:33:24.1623983Z ☑  rime-1.19.0-Windows-msvc-x64\dist\lib\rime.lib has been copied to lib64\
+2026-12-29T02:33:24.1652296Z ☑  rime-1.19.0-Windows-msvc-x64\dist\lib\rime.dll has been copied to output\
+2026-12-29T02:33:24.1768860Z ☑  rime-1.19.0-Windows-msvc-x64\dist\lib\rime.pdb has been copied to output\
+2026-12-29T02:33:24.2061962Z ☑  rime-1.19.0-Windows-msvc-x64\share\opencc\*.* has been copied to output\data\opencc\
+2026-12-29T02:33:24.3227782Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:24.3228130Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:24.3228394Z [36;1m.\build.bat data[0m
+2026-12-29T02:33:24.3257167Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:24.3257445Z env:
+2026-12-29T02:33:24.3257648Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:24.3257944Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:24.3258223Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:24.3258461Z   VERSION_MAJOR: 0
+2026-12-29T02:33:24.3258626Z   VERSION_MINOR: 1
+2026-12-29T02:33:24.3258779Z   VERSION_PATCH: 0
+2026-12-29T02:33:24.3258941Z   boost_version: 1.84.0
+2026-12-29T02:33:24.3259184Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:24.3259446Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:24.3259638Z   CommandPromptType: Native
+2026-12-29T02:33:24.3259962Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:24.3260384Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:24.3262320Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:24.3263968Z   Framework40Version: v4.0
+2026-12-29T02:33:24.3264202Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:24.3264480Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:24.3264730Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:24.3265080Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:24.3265503Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:24.3265975Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:24.3266351Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:24.3268078Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:24.3269698Z   is_x64_arch: true
+2026-12-29T02:33:24.3270623Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:24.3273722Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:24.3275053Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:24.3286488Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:24.3297589Z   Platform: x64
+2026-12-29T02:33:24.3297753Z   PROMPT: $P$G
+2026-12-29T02:33:24.3297924Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:24.3298193Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:24.3298615Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:24.3299045Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:24.3299427Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:24.3299874Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:24.3300374Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:24.3300734Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:24.3300934Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:24.3301243Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:24.3301570Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:24.3301758Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:24.3301946Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:24.3302127Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:24.3302309Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:24.3302642Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:24.3303024Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:24.3303411Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:24.3303939Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:24.3304442Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:24.3304753Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:24.3305003Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:24.3305306Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:24.3305612Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:24.3305979Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:24.3306495Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:24.3306852Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:24.3307033Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:24.3313660Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:24.3320500Z ##[endgroup]
+2026-12-29T02:33:24.6651637Z PRODUCT_VERSION=0.1.0.0.82b50c9
+2026-12-29T02:33:24.6653658Z WEASEL_VERSION=0.1.0
+2026-12-29T02:33:24.6655490Z WEASEL_BUILD=0
+2026-12-29T02:33:24.6657634Z WEASEL_ROOT=D:\a\yiwei-ime\yiwei-ime\weasel
+2026-12-29T02:33:24.6659623Z WEASEL_BUNDLED_RECIPES=
+2026-12-29T02:33:24.6684317Z 
+2026-12-29T02:33:24.6695092Z BOOST_ROOT=D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:24.6716778Z 
+2026-12-29T02:33:24.6823225Z         1 file(s) copied.
+2026-12-29T02:33:24.6830932Z         1 file(s) copied.
+2026-12-29T02:33:24.6838879Z         1 file(s) copied.
+2026-12-29T02:33:25.2517044Z [1;32mDownloading package:[0m [1mbopomofo[0m [1;35m[0m
+2026-12-29T02:33:25.3461243Z Cloning into 'plum/package/rime/bopomofo'...
+2026-12-29T02:33:26.5383746Z [1;32mInstalling:[0m [0;36mbopomofo.schema.yaml[0m
+2026-12-29T02:33:26.5863709Z [1;32mInstalling:[0m [0;36mbopomofo_express.schema.yaml[0m
+2026-12-29T02:33:26.6216861Z [1;32mInstalling:[0m [0;36mbopomofo_tw.schema.yaml[0m
+2026-12-29T02:33:26.6576906Z [1;32mInstalling:[0m [0;36mdetenele.schema.yaml[0m
+2026-12-29T02:33:26.6937056Z [1;32mInstalling:[0m [0;36mzhuyin.yaml[0m
+2026-12-29T02:33:26.7574562Z [1;32mDownloading package:[0m [1mcangjie[0m [1;35m[0m
+2026-12-29T02:33:26.8462506Z Cloning into 'plum/package/rime/cangjie'...
+2026-12-29T02:33:28.0464280Z [1;32mInstalling:[0m [0;36mcangjie5.base.dict.yaml[0m
+2026-12-29T02:33:28.0859710Z [1;32mInstalling:[0m [0;36mcangjie5.dict.yaml[0m
+2026-12-29T02:33:28.1256109Z [1;32mInstalling:[0m [0;36mcangjie5.extended.dict.yaml[0m
+2026-12-29T02:33:28.1667771Z [1;32mInstalling:[0m [0;36mcangjie5.schema.yaml[0m
+2026-12-29T02:33:28.2065210Z [1;32mInstalling:[0m [0;36mcangjie5.stem.dict.yaml[0m
+2026-12-29T02:33:28.2469131Z [1;32mInstalling:[0m [0;36mcangjie5_char.dict.yaml[0m
+2026-12-29T02:33:28.2862314Z [1;32mInstalling:[0m [0;36mcangjie5_express.schema.yaml[0m
+2026-12-29T02:33:28.3555793Z [1;32mDownloading package:[0m [1messay[0m [1;35m[0m
+2026-12-29T02:33:28.4534135Z Cloning into 'plum/package/rime/essay'...
+2026-12-29T02:33:30.2528971Z [1;32mInstalling:[0m [0;36messay.txt[0m
+2026-12-29T02:33:30.3215283Z [1;32mDownloading package:[0m [1mluna-pinyin[0m [1;35m[0m
+2026-12-29T02:33:30.4271387Z Cloning into 'plum/package/rime/luna-pinyin'...
+2026-12-29T02:33:31.5360093Z [1;32mInstalling:[0m [0;36mluna_pinyin.dict.yaml[0m
+2026-12-29T02:33:31.5742887Z [1;32mInstalling:[0m [0;36mluna_pinyin.schema.yaml[0m
+2026-12-29T02:33:31.6127683Z [1;32mInstalling:[0m [0;36mluna_pinyin_fluency.schema.yaml[0m
+2026-12-29T02:33:31.6519576Z [1;32mInstalling:[0m [0;36mluna_pinyin_simp.schema.yaml[0m
+2026-12-29T02:33:31.6886662Z [1;32mInstalling:[0m [0;36mluna_pinyin_tw.schema.yaml[0m
+2026-12-29T02:33:31.7244474Z [1;32mInstalling:[0m [0;36mluna_quanpin.schema.yaml[0m
+2026-12-29T02:33:31.7606115Z [1;32mInstalling:[0m [0;36mpinyin.yaml[0m
+2026-12-29T02:33:31.8304032Z [1;32mDownloading package:[0m [1mprelude[0m [1;35m[0m
+2026-12-29T02:33:31.9248575Z Cloning into 'plum/package/rime/prelude'...
+2026-12-29T02:33:32.8492836Z [1;32mInstalling:[0m [0;36mdefault.yaml[0m
+2026-12-29T02:33:32.8850202Z [1;32mInstalling:[0m [0;36mkey_bindings.yaml[0m
+2026-12-29T02:33:32.9202532Z [1;32mInstalling:[0m [0;36mpunctuation.yaml[0m
+2026-12-29T02:33:32.9556764Z [1;32mInstalling:[0m [0;36msymbols.yaml[0m
+2026-12-29T02:33:33.0185415Z [1;32mDownloading package:[0m [1mstroke[0m [1;35m[0m
+2026-12-29T02:33:33.1068784Z Cloning into 'plum/package/rime/stroke'...
+2026-12-29T02:33:34.5366280Z [1;32mInstalling:[0m [0;36mstroke.dict.yaml[0m
+2026-12-29T02:33:34.5747021Z [1;32mInstalling:[0m [0;36mstroke.schema.yaml[0m
+2026-12-29T02:33:34.6367822Z [1;32mDownloading package:[0m [1mterra-pinyin[0m [1;35m[0m
+2026-12-29T02:33:34.7255773Z Cloning into 'plum/package/rime/terra-pinyin'...
+2026-12-29T02:33:35.9789254Z [1;32mInstalling:[0m [0;36mterra_pinyin.dict.yaml[0m
+2026-12-29T02:33:36.0154760Z [1;32mInstalling:[0m [0;36mterra_pinyin.schema.yaml[0m
+2026-12-29T02:33:36.0507394Z [1;32mInstalling:[0m [0;36mterra_pinyin_12345.schema.yaml[0m
+2026-12-29T02:33:36.0688040Z [0;33mUpdated ~ 29 files from 7 packages in[0m 'output/data'
+2026-12-29T02:33:36.1612378Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:36.1612726Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:36.1613386Z [36;1m$rel = Invoke-RestMethod -Headers @{ Authorization = "***" } https://api.github.com/repos/iDvel/rime-ice/releases/latest[0m
+2026-12-29T02:33:36.1613898Z [36;1m$asset = $rel.assets | Where-Object { $_.name -eq 'full.zip' }[0m
+2026-12-29T02:33:36.1614199Z [36;1m# GitHub 下载偶尔 504（run 85）：最多试 4 次[0m
+2026-12-29T02:33:36.1614441Z [36;1mfor ($i = 1; $i -le 4; $i++) {[0m
+2026-12-29T02:33:36.1614796Z [36;1m  try { Invoke-WebRequest $asset.browser_download_url -OutFile rime-ice-full.zip; break }[0m
+2026-12-29T02:33:36.1615350Z [36;1m  catch { if ($i -eq 4) { throw }; Write-Host "下载雾凇拼音失败（$($_.Exception.Message)），$($i * 15) 秒后重试"; Start-Sleep ($i * 15) }[0m
+2026-12-29T02:33:36.1615749Z [36;1m}[0m
+2026-12-29T02:33:36.1616014Z [36;1m$hash = (Get-FileHash rime-ice-full.zip -Algorithm SHA256).Hash.ToLower()[0m
+2026-12-29T02:33:36.1616500Z [36;1mif ($asset.digest -and ("sha256:" + $hash) -ne $asset.digest) { throw "rime-ice checksum mismatch" }[0m
+2026-12-29T02:33:36.1616889Z [36;1mWrite-Host "rime-ice $($rel.tag_name) $hash"[0m
+2026-12-29T02:33:36.1617197Z [36;1mpython scripts/customize_data.py weasel rime-ice-full.zip[0m
+2026-12-29T02:33:36.1646596Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:36.1646887Z env:
+2026-12-29T02:33:36.1647100Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:36.1647396Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:36.1647689Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:36.1647944Z   VERSION_MAJOR: 0
+2026-12-29T02:33:36.1648100Z   VERSION_MINOR: 1
+2026-12-29T02:33:36.1648258Z   VERSION_PATCH: 0
+2026-12-29T02:33:36.1648417Z   boost_version: 1.84.0
+2026-12-29T02:33:36.1648663Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:36.1648929Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:36.1649109Z   CommandPromptType: Native
+2026-12-29T02:33:36.1649404Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:36.1649819Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:36.1651594Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:36.1653255Z   Framework40Version: v4.0
+2026-12-29T02:33:36.1653487Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:36.1653767Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:36.1654020Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:36.1654214Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:36.1654636Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:36.1655106Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:36.1655480Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:36.1658677Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:36.1660345Z   is_x64_arch: true
+2026-12-29T02:33:36.1661281Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:36.1663251Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:36.1664517Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:36.1675869Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:36.1686938Z   Platform: x64
+2026-12-29T02:33:36.1687105Z   PROMPT: $P$G
+2026-12-29T02:33:36.1687273Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:36.1687528Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:36.1687909Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:36.1688339Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:36.1688715Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:36.1689159Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:36.1689661Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:36.1690019Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:36.1690214Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:36.1690516Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:36.1690844Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:36.1691034Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:36.1691211Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:36.1691392Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:36.1691578Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:36.1691826Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:36.1692201Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:36.1692597Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:36.1693128Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:36.1693697Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:36.1694017Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:36.1694268Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:36.1694625Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:36.1694942Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:36.1695306Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:36.1695821Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:36.1696170Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:36.1696359Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:36.1702908Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:36.1709589Z   git_ref_name: 0.1.0.0.82b50c9
+2026-12-29T02:33:36.1712158Z   GH_TOKEN: ***
+2026-12-29T02:33:36.1712342Z ##[endgroup]
+2026-12-29T02:33:37.4223713Z rime-ice nightly 5cb7595f1e047b5ed7cd1d346b05656ec9df06df4755c53bd1d06e0d4adea209
+2026-12-29T02:33:37.8532451Z domain dicts mounted: 15
+2026-12-29T02:33:37.8533024Z patched 12 schemas
+2026-12-29T02:33:37.8533397Z shuangpin keymaps: 184 lines
+2026-12-29T02:33:37.8534185Z names data: 194 surname syllables, 134 given syllables
+2026-12-29T02:33:37.8534652Z data customised
+2026-12-29T02:33:37.9285357Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:37.9285696Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:37.9286099Z [36;1mdotnet build helper\YiweiHelper.csproj -c Release -o helper-out -p:Version=0.1.0.206[0m
+2026-12-29T02:33:37.9286546Z [36;1mCopy-Item helper-out\YiweiHelper.exe weasel\output\ -Force[0m
+2026-12-29T02:33:37.9287050Z [36;1mif (Test-Path helper-out\YiweiHelper.exe.config) { Copy-Item helper-out\YiweiHelper.exe.config weasel\output\ -Force }[0m
+2026-12-29T02:33:37.9287585Z [36;1mNew-Item -ItemType Directory -Force weasel\output\helperlibs | Out-Null[0m
+2026-12-29T02:33:37.9288148Z [36;1mGet-ChildItem helper-out -Filter *.dll -ErrorAction SilentlyContinue | Copy-Item -Destination weasel\output\helperlibs\ -Force[0m
+2026-12-29T02:33:37.9288636Z [36;1mGet-ChildItem weasel\output\helperlibs[0m
+2026-12-29T02:33:37.9318979Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:37.9319303Z env:
+2026-12-29T02:33:37.9319512Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:37.9319805Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:37.9320090Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:37.9320327Z   VERSION_MAJOR: 0
+2026-12-29T02:33:37.9320492Z   VERSION_MINOR: 1
+2026-12-29T02:33:37.9320654Z   VERSION_PATCH: 0
+2026-12-29T02:33:37.9320822Z   boost_version: 1.84.0
+2026-12-29T02:33:37.9321073Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:37.9321357Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:37.9321544Z   CommandPromptType: Native
+2026-12-29T02:33:37.9321848Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:37.9322272Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:37.9324076Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:37.9325775Z   Framework40Version: v4.0
+2026-12-29T02:33:37.9326008Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:37.9326286Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:37.9326536Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:37.9326737Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:37.9327164Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:37.9327631Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:37.9328007Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:37.9329765Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:37.9332938Z   is_x64_arch: true
+2026-12-29T02:33:37.9333924Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:37.9335934Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:37.9337217Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:37.9348654Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:37.9359768Z   Platform: x64
+2026-12-29T02:33:37.9359935Z   PROMPT: $P$G
+2026-12-29T02:33:37.9360101Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:37.9360358Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:37.9360745Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:37.9361172Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:37.9361557Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:37.9362014Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:37.9362516Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:37.9362874Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:37.9363075Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:37.9363377Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:37.9363710Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:37.9363896Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:37.9364083Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:37.9364276Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:37.9364475Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:37.9364728Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:37.9365126Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:37.9365518Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:37.9366056Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:37.9366557Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:37.9366876Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:37.9367133Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:37.9367433Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:37.9367745Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:37.9368108Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:37.9368765Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:37.9369131Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:37.9369323Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:37.9375979Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:37.9382697Z   git_ref_name: 0.1.0.0.82b50c9
+2026-12-29T02:33:37.9382892Z ##[endgroup]
+2026-12-29T02:33:47.1084817Z   Determining projects to restore...
+2026-12-29T02:33:53.9734371Z   Restored D:\a\yiwei-ime\yiwei-ime\helper\YiweiHelper.csproj (in 6.55 sec).
+2026-12-29T02:33:58.5859643Z   YiweiHelper -> D:\a\yiwei-ime\yiwei-ime\helper-out\YiweiHelper.exe
+2026-12-29T02:33:58.5859924Z 
+2026-12-29T02:33:58.5860006Z Build succeeded.
+2026-12-29T02:33:58.5860193Z     0 Warning(s)
+2026-12-29T02:33:58.5860351Z     0 Error(s)
+2026-12-29T02:33:58.5860442Z 
+2026-12-29T02:33:58.5860512Z Time Elapsed 00:00:13.55
+2026-12-29T02:33:58.9018594Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-29T02:33:58.9018948Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-29T02:33:58.9019272Z [36;1mpython scripts/gen_scel_fixture.py "$env:RUNNER_TEMP\t.scel"[0m
+2026-12-29T02:33:58.9019947Z [36;1mStart-Process -FilePath helper-out\YiweiHelper.exe -ArgumentList '--celldict-count',"$env:RUNNER_TEMP\t.scel" -Wait -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP\cd.txt"[0m
+2026-12-29T02:33:58.9020804Z [36;1m$o = (Get-Content "$env:RUNNER_TEMP\cd.txt" -Raw -Encoding UTF8).Trim()[0m
+2026-12-29T02:33:58.9021101Z [36;1mWrite-Host $o[0m
+2026-12-29T02:33:58.9021349Z [36;1mif (-not $o.StartsWith('3 ')) { throw "细胞词库解析异常：$o" }[0m
+2026-12-29T02:33:58.9051213Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:33:58.9051638Z env:
+2026-12-29T02:33:58.9051939Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:33:58.9052433Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:33:58.9052877Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:33:58.9053262Z   VERSION_MAJOR: 0
+2026-12-29T02:33:58.9053487Z   VERSION_MINOR: 1
+2026-12-29T02:33:58.9053729Z   VERSION_PATCH: 0
+2026-12-29T02:33:58.9053992Z   boost_version: 1.84.0
+2026-12-29T02:33:58.9054355Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:33:58.9054780Z   SDKVER: 10.0.19041.0
+2026-12-29T02:33:58.9055052Z   CommandPromptType: Native
+2026-12-29T02:33:58.9055513Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:33:58.9056190Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:33:58.9059290Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:58.9062277Z   Framework40Version: v4.0
+2026-12-29T02:33:58.9062656Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:58.9063145Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:33:58.9063587Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:33:58.9063922Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:33:58.9064626Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:33:58.9065455Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:33:58.9066121Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:33:58.9069247Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:33:58.9072148Z   is_x64_arch: true
+2026-12-29T02:33:58.9075913Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:33:58.9078069Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:33:58.9079519Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:33:58.9091033Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:58.9102199Z   Platform: x64
+2026-12-29T02:33:58.9102370Z   PROMPT: $P$G
+2026-12-29T02:33:58.9102527Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:33:58.9102772Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:58.9103164Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:33:58.9103582Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:33:58.9103970Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:33:58.9104419Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:33:58.9104933Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:33:58.9105286Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:33:58.9105486Z   VisualStudioVersion: 17.0
+2026-12-29T02:33:58.9105795Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:33:58.9106127Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:33:58.9106326Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:33:58.9106504Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:33:58.9106682Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:33:58.9106877Z   VSCMD_VER: 17.14.46
+2026-12-29T02:33:58.9107125Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:33:58.9107505Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:58.9107900Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:33:58.9108432Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:33:58.9108942Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:33:58.9109256Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:33:58.9109517Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:33:58.9109821Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:33:58.9110124Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:33:58.9110493Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:33:58.9111007Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:33:58.9111368Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:33:58.9111548Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:33:58.9118249Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:33:58.9125464Z   git_ref_name: 0.1.0.0.82b50c9
+2026-12-29T02:33:58.9125656Z ##[endgroup]
+2026-12-29T02:33:59.9299914Z 
+2026-12-29T02:33:59.9627984Z Unhandled Exception: System.IO.InvalidDataException: ????????(.scel)
+2026-12-29T02:33:59.9628544Z    at Yiwei.CellDict.Parse(Byte[] d)
+2026-12-29T02:33:59.9628812Z    at Yiwei.Program.Main(String[] args)
+2026-12-29T02:34:00.1611127Z [31;1mInvalidOperation: [0mD:\a\_temp\c45e100e-fd23-4f95-a076-e290b3d4b0ca.ps1:5[0m
+2026-12-29T02:34:00.1611673Z [31;1m[0m[36;1mLine |[0m
+2026-12-29T02:34:00.1612155Z [31;1m[0m[36;1m[36;1m   5 | [0m [36;1m$o = (Get-Content "$env:RUNNER_TEMP\cd.txt" -Raw -Encoding UTF8).Trim[0m …[0m
+2026-12-29T02:34:00.1612745Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+2026-12-29T02:34:00.1613312Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mYou cannot call a method on a null-valued expression.[0m
+2026-12-29T02:34:00.1983200Z ##[error]Process completed with exit code 1.
+2026-12-29T02:34:00.2102849Z ##[group]Run New-Item -ItemType Directory -Force build-logs | Out-Null
+2026-12-29T02:34:00.2103324Z [36;1mNew-Item -ItemType Directory -Force build-logs | Out-Null[0m
+2026-12-29T02:34:00.2103819Z [36;1mGet-ChildItem weasel -Filter *.log -ErrorAction SilentlyContinue | Copy-Item -Destination build-logs[0m
+2026-12-29T02:34:00.2104517Z [36;1mGet-ChildItem weasel\output -Recurse -Include *.exe,*.dll -ErrorAction SilentlyContinue | Select-Object FullName | Out-File build-logs\output-files.txt[0m
+2026-12-29T02:34:00.2135697Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T02:34:00.2136149Z env:
+2026-12-29T02:34:00.2136364Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:34:00.2136648Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:34:00.2136941Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:34:00.2137186Z   VERSION_MAJOR: 0
+2026-12-29T02:34:00.2137341Z   VERSION_MINOR: 1
+2026-12-29T02:34:00.2137528Z   VERSION_PATCH: 0
+2026-12-29T02:34:00.2137687Z   boost_version: 1.84.0
+2026-12-29T02:34:00.2137921Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:34:00.2138192Z   SDKVER: 10.0.19041.0
+2026-12-29T02:34:00.2138372Z   CommandPromptType: Native
+2026-12-29T02:34:00.2138667Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:34:00.2139111Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:34:00.2140905Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:34:00.2142586Z   Framework40Version: v4.0
+2026-12-29T02:34:00.2142817Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:34:00.2143097Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:34:00.2143351Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:34:00.2143547Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:34:00.2143958Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:34:00.2144437Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:34:00.2144809Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:34:00.2146577Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:34:00.2148187Z   is_x64_arch: true
+2026-12-29T02:34:00.2150525Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:34:00.2152567Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:34:00.2153931Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:34:00.2165331Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:34:00.2176554Z   Platform: x64
+2026-12-29T02:34:00.2176725Z   PROMPT: $P$G
+2026-12-29T02:34:00.2176887Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:34:00.2177142Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:34:00.2177535Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:34:00.2177952Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:34:00.2178339Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:34:00.2178781Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:34:00.2179287Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:34:00.2179646Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:34:00.2179847Z   VisualStudioVersion: 17.0
+2026-12-29T02:34:00.2180150Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:34:00.2180475Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:34:00.2180671Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:34:00.2180860Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:34:00.2181052Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:34:00.2181244Z   VSCMD_VER: 17.14.46
+2026-12-29T02:34:00.2181494Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:34:00.2181882Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:34:00.2182276Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:34:00.2182814Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:34:00.2183326Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:34:00.2183643Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:34:00.2183908Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:34:00.2184214Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:34:00.2184528Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:34:00.2184892Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:34:00.2185408Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:34:00.2185766Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:34:00.2185950Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:34:00.2192632Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:34:00.2199379Z   git_ref_name: 0.1.0.0.82b50c9
+2026-12-29T02:34:00.2199574Z ##[endgroup]
+2026-12-29T02:34:00.5494425Z ##[group]Run actions/upload-artifact@v6
+2026-12-29T02:34:00.5494721Z with:
+2026-12-29T02:34:00.5494888Z   name: build-logs
+2026-12-29T02:34:00.5495069Z   path: build-logs
+2026-12-29T02:34:00.5495238Z   if-no-files-found: ignore
+2026-12-29T02:34:00.5495434Z   compression-level: 6
+2026-12-29T02:34:00.5495608Z   overwrite: false
+2026-12-29T02:34:00.5495789Z   include-hidden-files: false
+2026-12-29T02:34:00.5495986Z env:
+2026-12-29T02:34:00.5496184Z   WEASEL_REPO: https://github.com/rime/weasel.git
+2026-12-29T02:34:00.5496474Z   WEASEL_SHA: 82b50c9e9b9ee0bd31357db6f25ddc804546c7f7
+2026-12-29T02:34:00.5496766Z   WEASEL_UI_SHA: 4a21139c6cbd7157da36e404369e9ab596b931e6
+2026-12-29T02:34:00.5497001Z   VERSION_MAJOR: 0
+2026-12-29T02:34:00.5497168Z   VERSION_MINOR: 1
+2026-12-29T02:34:00.5497322Z   VERSION_PATCH: 0
+2026-12-29T02:34:00.5497490Z   boost_version: 1.84.0
+2026-12-29T02:34:00.5497747Z   BOOST_ROOT: D:\a\yiwei-ime\yiwei-ime\weasel\deps\boost_1_84_0
+2026-12-29T02:34:00.5498052Z   SDKVER: 10.0.19041.0
+2026-12-29T02:34:00.5498246Z   CommandPromptType: Native
+2026-12-29T02:34:00.5498541Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\
+2026-12-29T02:34:00.5498961Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+2026-12-29T02:34:00.5500724Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:34:00.5502581Z   Framework40Version: v4.0
+2026-12-29T02:34:00.5502821Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:34:00.5503104Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+2026-12-29T02:34:00.5503350Z   FrameworkVersion: v4.0.30319
+2026-12-29T02:34:00.5503554Z   FrameworkVersion64: v4.0.30319
+2026-12-29T02:34:00.5503969Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+2026-12-29T02:34:00.5504440Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+2026-12-29T02:34:00.5504816Z   IFCPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ifc\x64
+2026-12-29T02:34:00.5506555Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.19041.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+2026-12-29T02:34:00.5508135Z   is_x64_arch: true
+2026-12-29T02:34:00.5509047Z   LIB: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.19041.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.19041.0\\um\x64
+2026-12-29T02:34:00.5512323Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+2026-12-29T02:34:00.5513698Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\
+2026-12-29T02:34:00.5525092Z   PATH: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:34:00.5536219Z   Platform: x64
+2026-12-29T02:34:00.5536398Z   PROMPT: $P$G
+2026-12-29T02:34:00.5536563Z   UCRTVersion: 10.0.19041.0
+2026-12-29T02:34:00.5536812Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:34:00.5537198Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\
+2026-12-29T02:34:00.5537611Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\
+2026-12-29T02:34:00.5538001Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg
+2026-12-29T02:34:00.5538450Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\
+2026-12-29T02:34:00.5538959Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\
+2026-12-29T02:34:00.5539316Z   VCToolsVersion: 14.44.35207
+2026-12-29T02:34:00.5539514Z   VisualStudioVersion: 17.0
+2026-12-29T02:34:00.5539822Z   VS170COMNTOOLS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\
+2026-12-29T02:34:00.5540246Z   VSCMD_ARG_app_plat: Desktop
+2026-12-29T02:34:00.5540442Z   VSCMD_ARG_HOST_ARCH: x64
+2026-12-29T02:34:00.5540623Z   VSCMD_ARG_TGT_ARCH: x64
+2026-12-29T02:34:00.5540802Z   VSCMD_ARG_winsdk: 10.0.19041.0
+2026-12-29T02:34:00.5540999Z   VSCMD_VER: 17.14.46
+2026-12-29T02:34:00.5541248Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\
+2026-12-29T02:34:00.5541636Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:34:00.5542022Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VSSDK
+2026-12-29T02:34:00.5542554Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.19041.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.19041.0
+2026-12-29T02:34:00.5543053Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+2026-12-29T02:34:00.5543361Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+2026-12-29T02:34:00.5543623Z   WindowsSDKLibVersion: 10.0.19041.0\
+2026-12-29T02:34:00.5543921Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\
+2026-12-29T02:34:00.5544239Z   WindowsSDKVersion: 10.0.19041.0\
+2026-12-29T02:34:00.5544639Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\
+2026-12-29T02:34:00.5545159Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\
+2026-12-29T02:34:00.5545510Z   __DOTNET_ADD_64BIT: 1
+2026-12-29T02:34:00.5545702Z   __DOTNET_PREFERRED_BITNESS: 64
+2026-12-29T02:34:00.5552330Z   __VSCMD_PREINIT_PATH: C:\Program Files\PowerShell\7;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS\;C:\tools\zstd;C:\Program Files\Mercurial\;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-29T02:34:00.5560593Z   git_ref_name: 0.1.0.0.82b50c9
+2026-12-29T02:34:00.5560794Z ##[endgroup]
+2026-12-29T02:34:00.6976071Z With the provided path, there will be 1 file uploaded
+2026-12-29T02:34:00.6979759Z Artifact name is valid!
+2026-12-29T02:34:00.6981687Z Root directory input is valid!
+2026-12-29T02:34:01.0308795Z Beginning upload of artifact content to blob storage
+2026-12-29T02:34:01.2356212Z Uploaded bytes 256
+2026-12-29T02:34:01.2874851Z Finished uploading artifact content to blob storage!
+2026-12-29T02:34:01.2875596Z SHA256 digest of uploaded artifact zip is 771d11a1b6570fd05a331bdf1295154c33175973922af852463fd72a3afbca29
+2026-12-29T02:34:01.2877640Z Finalizing artifact upload
+2026-12-29T02:34:01.7486603Z Artifact build-logs.zip successfully finalized. Artifact ID 18107134001
+2026-12-29T02:34:01.7487285Z Artifact build-logs has been successfully uploaded! Final size is 256 bytes. Artifact ID is 18107134001
+2026-12-29T02:34:01.7493243Z Artifact download URL: https://github.com/yiweishurufa/yiwei-ime/actions/runs/52433855115/artifacts/18107134001
+2026-12-29T02:34:01.7768695Z Post job cleanup.
+2026-12-29T02:34:01.9268583Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T02:34:01.9499275Z git version 2.56.1.windows.2
+2026-12-29T02:34:01.9549500Z Temporarily overriding HOME='D:\a\_temp\b12abf3b-72b0-4844-92d0-100630096b5a' before making global git config changes
+2026-12-29T02:34:01.9550431Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T02:34:01.9560937Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\yiwei-ime\yiwei-ime
+2026-12-29T02:34:01.9823540Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T02:34:02.0091304Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T02:34:02.4314872Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T02:34:02.4527307Z http.https://github.com/.extraheader
+2026-12-29T02:34:02.4561339Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T02:34:02.4800986Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T02:34:02.9354757Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T02:34:02.9612484Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T02:34:03.4323957Z Cleaning up orphan processes
+2026-12-29T02:34:03.4539713Z Terminate orphan process: pid (876) (MSBuild)
+2026-12-29T02:34:03.4672327Z Terminate orphan process: pid (5376) (conhost)
+2026-12-29T02:34:03.4817091Z Terminate orphan process: pid (3692) (VBCSCompiler)
+2026-12-29T02:34:03.5007815Z Terminate orphan process: pid (2652) (conhost)

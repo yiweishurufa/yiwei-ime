@@ -1,0 +1,6 @@
+{"conclusion":"failure","name":"build","steps":["细胞词库解析自检（合成 .scel 应解析出 3 条）"]}
+{"conclusion":"success","name":"rime-test","steps":[]}
+{"conclusion":"success","name":"screens","steps":[]}
+{"conclusion":"skipped","name":"smoke","steps":[]}
+{"conclusion":"skipped","name":"release","steps":[]}
+{"conclusion":null,"name":"report","steps":[]}
