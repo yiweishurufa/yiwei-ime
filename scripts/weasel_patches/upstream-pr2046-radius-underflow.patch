@@ -1,0 +1,53 @@
+diff --git a/WeaselUI/WeaselPanel.cpp b/WeaselUI/WeaselPanel.cpp
+index 1b2d987..6e5359e 100644
+--- a/WeaselUI/WeaselPanel.cpp
++++ b/WeaselUI/WeaselPanel.cpp
+@@ -883,8 +883,11 @@ void WeaselPanel::_HighlightRect(const RECT& rect,
+                                  uint32_t shadow_color,
+                                  uint32_t border_color,
+                                  const IsToRoundStruct& roundInfo) {
+-  if (roundInfo.Hemispherical)
++  if (roundInfo.Hemispherical) {
+     radius = DPI_SCALE(m_style.round_corner_ex) - DPI_SCALE(border) / 2.0f;
++    if (radius < 0.0f)
++      radius = 0.0f;
++  }
+   // draw shadow
+   if (COLORNOTTRANSPARENT(shadow_color) && DPI_SCALE(m_style.shadow_radius))
+     m_pD2D->FillGeometry(rect, shadow_color, radius, roundInfo, true);
+diff --git a/WeaselUI/d2d.cpp b/WeaselUI/d2d.cpp
+index e177f07..6ffb79b 100644
+--- a/WeaselUI/d2d.cpp
++++ b/WeaselUI/d2d.cpp
+@@ -995,14 +995,16 @@ D2D::CreateRoundedRectanglePath(const RECT& rc,
+ 
+ HRESULT D2D::FillGeometry(const CRect& rect,
+                           uint32_t color,
+-                          uint32_t radius,
++                          float radius,
+                           IsToRoundStruct roundInfo,
+                           bool to_blur) {
+   if (!dc || !d2Factory)
+     return E_POINTER;
+   if (((color >> 24) & 0xFF) == 0)
+     return S_OK;
+-  if (!to_blur && radius == 0) {
++  if (radius < 0.0f)
++    radius = 0.0f;
++  if (!to_blur && radius == 0.0f) {
+     // draw simple rectangle without path/blur
+     D2D1_RECT_F rf{(float)rect.left, (float)rect.top, (float)rect.right,
+                    (float)rect.bottom};
+diff --git a/WeaselUI/d2d.h b/WeaselUI/d2d.h
+index 813901c..adc9e16 100644
+--- a/WeaselUI/d2d.h
++++ b/WeaselUI/d2d.h
+@@ -143,7 +143,7 @@ struct D2D {
+                                      ComPtr<ID2D1PathGeometry>& pPathGeometry);
+   HRESULT FillGeometry(const CRect& rect,
+                        uint32_t color,
+-                       uint32_t radius,
++                       float radius,
+                        IsToRoundStruct roundInfo,
+                        bool to_blur = false);
+   HRESULT DrawTextLayout(ComPtr<IDWriteTextLayout> pTextLayout,
