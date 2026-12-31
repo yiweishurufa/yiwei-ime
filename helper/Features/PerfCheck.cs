@@ -21,6 +21,8 @@ namespace Yiwei
             public long BuildMb, UserDbMb;
             public bool Lite, Grammar;
             public double RamGb; public int Cores;
+            /// <summary>句柄数异常多、且载入了输入法模块的程序（名字、句柄数）。</summary>
+            public List<KeyValuePair<string, int>> HandleHeavy = new List<KeyValuePair<string, int>>();
             public List<string> Advice = new List<string>();
 
             public override string ToString()
@@ -33,6 +35,8 @@ namespace Yiwei
                     ? string.Format("每次按键出候选：平均 {0:0.0} ms，最慢 {1:0} ms，超过 50 ms 的 {2} 次（最近 {3} 次按键）", KeyAvgMs, KeyMaxMs, KeySlow, KeySamples)
                     : "每次按键出候选：还没有数据（用全拼或双拼打几个字后再体检）");
                 sb.AppendLine("词库：" + (Lite ? "标准（不含腾讯词向量）" : "完整") + (Grammar ? " + 语法模型" : "") + "，编译后 " + BuildMb + " MB；用户词库 " + UserDbMb + " MB");
+                sb.AppendLine(HandleHeavy.Count == 0 ? "打字程序句柄数：正常"
+                    : "打字程序句柄数偏多：" + string.Join("、", HandleHeavy.Select(h => h.Key + " " + h.Value)));
                 sb.AppendLine(string.Format("本机：{0:0.#} GB 内存、{1} 核", RamGb, Cores));
                 sb.AppendLine();
                 sb.AppendLine(Advice.Count == 0 ? "建议：一切正常 👍" : "建议：");
@@ -70,6 +74,34 @@ namespace Yiwei
             catch { return false; }
         }
 
+        /// <summary>
+        /// 找出载入了输入法模块（yiwei*.dll / weasel*.dll）且句柄数超过阈值的程序。
+        /// 上游 #2034：Win10 上长时间打字的宿主程序（Chrome/微信/Electron）句柄持续增长到数万，表现为越用越卡。
+        /// 先按句柄数筛，再查模块，避免遍历所有进程的模块列表；无权限读取的进程直接跳过。
+        /// </summary>
+        public static List<KeyValuePair<string, int>> FindHandleHeavyHosts(int threshold = 10000)
+        {
+            var list = new List<KeyValuePair<string, int>>();
+            foreach (var p in Process.GetProcesses())
+                using (p)
+                {
+                    try
+                    {
+                        int h = p.HandleCount;
+                        if (h < threshold || p.Id == Process.GetCurrentProcess().Id) continue;
+                        bool hasIme = false;
+                        foreach (ProcessModule m in p.Modules)
+                        {
+                            var n = m.ModuleName ?? "";
+                            if (n.StartsWith("yiwei", StringComparison.OrdinalIgnoreCase) || n.StartsWith("weasel", StringComparison.OrdinalIgnoreCase)) { hasIme = true; break; }
+                        }
+                        if (hasIme) list.Add(new KeyValuePair<string, int>(p.ProcessName, h));
+                    }
+                    catch { }
+                }
+            return list.OrderByDescending(x => x.Value).Take(5).ToList();
+        }
+
         public static Report Run()
         {
             var s = Settings.Current;
@@ -81,6 +113,7 @@ namespace Yiwei
             };
             if (ReadKeyTiming(Path.Combine(Paths.YiweiDir, "perf.tsv"), out var n, out var avg, out var max, out var slow))
             { r.KeySamples = n; r.KeyAvgMs = avg; r.KeyMaxMs = max; r.KeySlow = slow; }
+            try { r.HandleHeavy = FindHandleHeavyHosts(); } catch { }
             bool lowEnd = LowSpec.LooksLowEnd;
             if ((r.KeyAvgMs > 25 || lowEnd || r.ServerMb > 400) && !r.Lite)
                 r.Advice.Add("换成「标准」词库（设置 → 词库 → 词库大小）：不含腾讯词向量大词库，部署和打字更快、服务内存明显减少");
@@ -92,6 +125,8 @@ namespace Yiwei
                 r.Advice.Add("打开「低配机模式」（设置 → 工具 → 性能）：关掉 AI 手势、语音等后台功能并定时回收内存");
             if (r.UserDbMb > 80)
                 r.Advice.Add("用户词库已经 " + r.UserDbMb + " MB：可在 设置 → 输入 清除很久以前学到的词，或导出备份后重建");
+            if (r.HandleHeavy.Count > 0)
+                r.Advice.Add("「" + r.HandleHeavy[0].Key + "」等程序的句柄数已经很多（长时间打字后越积越多，会越用越卡、偶尔吞字）：保存好内容后重启这些程序即可恢复；上游小狼毫已在跟进此问题");
             if (r.ServerMb < 0)
                 r.Advice.Add("输入法服务没有运行：切换一下输入法，或运行安装目录里的 YiweiServer.exe");
             return r;
