@@ -68,7 +68,7 @@ namespace Yiwei
             return issues;
         }
 
-        /// <summary>一键清理：删掉屏蔽词、纠错规则里的重复行和「错码=正码」的无效规则，先备份为 .bak。返回清理条数。</summary>
+        /// <summary>一键清理：删掉屏蔽词、纠错规则、我的词条里的重复行和「错码=正码」的无效规则，先备份为 .bak。返回清理条数。</summary>
         public static int Clean()
         {
             int n = 0;
@@ -79,7 +79,31 @@ namespace Yiwei
                 if (p.Length == 2 && p[0] == p[1]) return null;
                 return p.Length == 2 ? p[0] + " " + p[1] : s;
             });
+            n += CleanMine();
             return n;
+        }
+
+        /// <summary>「我的词条」里同词同拼音的重复行只留一条（留权重最大的），先备份为 .bak，需要时重新部署。</summary>
+        static int CleanMine()
+        {
+            try
+            {
+                var all = CustomWords.Load();
+                var kept = new List<CustomWords.Entry>(); var idx = new Dictionary<string, int>();
+                foreach (var e in all)
+                {
+                    var k = e.Word + "\t" + e.Pinyin;
+                    if (idx.TryGetValue(k, out var i)) { if (e.Weight > kept[i].Weight) kept[i].Weight = e.Weight; }
+                    else { idx[k] = kept.Count; kept.Add(e); }
+                }
+                int removed = all.Count - kept.Count;
+                if (removed == 0) return 0;
+                File.Copy(CustomWords.FilePath, CustomWords.FilePath + ".bak", true);
+                CustomWords.Save(kept);
+                Rime.ApplySoon(100);
+                return removed;
+            }
+            catch (Exception e) { Log.Write("DictHealth.CleanMine: " + e.Message); return 0; }
         }
 
         static int CleanFile(string path, Func<string, string> norm)
