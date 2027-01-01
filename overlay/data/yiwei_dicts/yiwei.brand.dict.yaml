@@ -6,14 +6,16 @@ name: yiwei.brand
 version: "2026.11.10"
 sort: by_weight
 ...
-乐骋	le cheng	48990
-乐风	le feng	48990
+乐骋	le cheng	49080
+乐风	le feng	49080
 新凯	xin kai	43832
-乙炔	yi gui	12181
-戴姆勒	dai mu lei	12070
-创维	chuang wei	12040
-凌志	ling zhi	12040
-蔚来	wei lai	12040
+戴姆勒	dai mu lei	12075
+创维	chuang wei	12071
+古茗	gu ming	12071
+凌志	ling zhi	12071
+蔚来	wei lai	12071
+享界	xiang jie	12071
+智界	zhi jie	12071
 志翔	zhi xiang	10130
 嘉华	jia hua	9157
 下护	xia hu	8420
@@ -21,18 +23,44 @@ sort: by_weight
 派喜	pai xi	4914
 长丰猎豹	zhang feng lie bao	3792
 保险杆	bao xian gan	3732
+阿维塔	a wei ta	3370
+爱马仕	ai ma shi	3370
+茶百道	cha bai dao	3370
 饿了么	e le me	3370
+华为云	hua wei yun	3370
+胖东来	pang dong lai	3370
 拼多多	pin duo duo	3370
+普拉达	pu la da	3370
+腾讯云	teng xun yun	3370
 优衣库	you yi ku	3370
+霸王茶姬	ba wang cha ji	3235
 哔哩哔哩	bi li bi li	3235
 东方卫视	dong fang wei shi	3235
+盒马鲜生	he ma xian sheng	3235
+沪上阿姨	hu shang a yi	3235
+金山办公	jin shan ban gong	3235
 京东物流	jing dong wu liu	3235
+科大讯飞	ke da xun fei	3235
+库迪咖啡	ku di ka fei	3235
+酷狗音乐	ku gou yin yue	3235
+拉夫劳伦	la fu lao lun	3235
 理想汽车	li xiang qi che	3235
+名创优品	ming chuang you pin	3235
+奈雪的茶	nai xue de cha	3235
+哪吒汽车	ne zha qi che	3235
 宁德时代	ning de shi dai	3235
+泡泡玛特	pao pao ma te	3235
 平安银行	ping an yin hang	3235
 瑞幸咖啡	rui xing ka fei	3235
+商汤科技	shang tang ke ji	3235
+深蓝汽车	shen lan qi che	3235
+腾讯视频	teng xun shi pin	3235
+通义千问	tong yi qian wen	3235
+文心一言	wen xin yi yan	3235
 小鹏汽车	xiao peng qi che	3235
+讯飞星火	xun fei xing huo	3235
 邮储银行	you chu yin hang	3235
+智谱清言	zhi pu qing yan	3235
 中国中铁	zhong guo zhong tie	3235
 字节跳动	zi jie tiao dong	3235
 防眩目	fang xuan mu	2831
@@ -41,9 +69,9 @@ sort: by_weight
 路帝	lu di	2384
 逍客	xiao ke	1430
 舍弗勒集团	she fu lei ji tuan	1335
+戴姆勒克莱斯勒	dai mu lei ke lai si lei	935
+克莱斯勒大捷龙	ke lai si lei da jie long	935
 摩雷	mo lei	932
-戴姆勒克莱斯勒	dai mu lei ke lai si lei	930
-克莱斯勒大捷龙	ke lai si lei da jie long	930
 优卡二手车网	you ka er shou che wang	905
 甲壳虫汽车	jia qiao chong qi che	854
 防眩目后视镜	fang xuan mu hou shi jing	839
@@ -62,7 +90,6 @@ sort: by_weight
 风景爱尔法	feng jing ai er fa	195
 二十国集团	er shi guo ji tuan	185
 奥迪勒芒	ao di lei mang	172
-美的客车	mei de ke che	168
 冷车起动	leng che qi dong	139
 触媒转换器	chu mei zhuan huan qi	111
 隔音产品	ge yin chan pin	111
