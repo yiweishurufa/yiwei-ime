@@ -71,6 +71,9 @@ jobs:
           # 上游 PR #2048（已合并）：Release 下 Direct2D 工厂不再用 DEBUG_LEVEL_INFORMATION，避免装了「图形工具」的系统上宿主退出时 0x80000003 崩溃
           git apply --ignore-whitespace ..\scripts\weasel_patches\upstream-pr2048-d2d-debug-level.patch
           if ($LASTEXITCODE -ne 0) { throw '上游 PR #2048 补丁应用失败，请检查底座版本' }
+          # 上游 issue #2053：重新部署后 ipc_id 碰撞导致两进程共用 RimeSession（global_ascii/app_options 错乱），ipc_id 改为跨维护期单调递增
+          git apply --ignore-whitespace ..\scripts\weasel_patches\upstream-issue2053-ipc-id-collision.patch
+          if ($LASTEXITCODE -ne 0) { throw '上游 #2053 补丁应用失败，请检查底座版本' }
 
       - name: 改名为一维输入法
         shell: pwsh
